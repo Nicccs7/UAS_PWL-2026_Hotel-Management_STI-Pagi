@@ -4,105 +4,38 @@ namespace App\Http\Controllers;
 
 use App\Models\Facility;
 use App\Models\RoomType;
-use Carbon\Carbon;
-use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
+use Throwable;
 
 class HomeController extends Controller
 {
     public function index(): View
     {
-        $featuredRoomTypes = RoomType::query()
-            ->with('facilities')
-            ->where('is_active', true)
-            ->orderBy('base_price')
-            ->limit(6)
-            ->get();
+        $featuredRoomTypes = collect();
+        $facilities = collect();
 
-        $facilities = Facility::query()->orderBy('name')->get();
+        try {
+            if (Schema::hasTable('room_types')) {
+                $featuredRoomTypes = RoomType::query()
+                    ->with('facilities')
+                    ->where('is_active', true)
+                    ->orderBy('base_price')
+                    ->limit(6)
+                    ->get();
+            }
 
-        return view('public.home', compact('featuredRoomTypes', 'facilities'));
-    }
-
-    public function rooms(Request $request): View
-    {
-        $validated = $request->validate([
-            'check_in_date' => ['nullable', 'date', 'after_or_equal:today'],
-            'check_out_date' => ['nullable', 'date', 'after:check_in_date'],
-            'guests' => ['nullable', 'integer', 'min:1', 'max:20'],
-            'max_price' => ['nullable', 'numeric', 'min:0'],
-            'facility_id' => ['nullable', 'integer', 'exists:facilities,id'],
-        ]);
-
-        $checkIn = ! empty($validated['check_in_date'])
-            ? Carbon::parse($validated['check_in_date'])
-            : Carbon::today();
-        $checkOut = ! empty($validated['check_out_date'])
-            ? Carbon::parse($validated['check_out_date'])
-            : $checkIn->copy()->addDay();
-
-        $query = RoomType::query()
-            ->with('facilities')
-            ->where('is_active', true);
-
-        if (! empty($validated['guests'])) {
-            $query->where('capacity', '>=', (int) $validated['guests']);
+            if (Schema::hasTable('facilities')) {
+                $facilities = Facility::query()
+                    ->orderBy('name')
+                    ->get();
+            }
+        } catch (Throwable) {
+            $featuredRoomTypes = new Collection();
+            $facilities = new Collection();
         }
 
-        if (! empty($validated['max_price'])) {
-            $query->where('base_price', '<=', (float) $validated['max_price']);
-        }
-
-        if (! empty($validated['facility_id'])) {
-            $facilityId = (int) $validated['facility_id'];
-            $query->whereHas('facilities', function ($q) use ($facilityId): void {
-                $q->where('facilities.id', $facilityId);
-            });
-        }
-
-        $roomTypes = $query->orderBy('base_price')->get()->map(function (RoomType $roomType) use ($checkIn, $checkOut): RoomType {
-            $roomType->setAttribute('available_rooms_count', $roomType->availableRoomsCount($checkIn, $checkOut));
-
-            return $roomType;
-        });
-
-        $facilities = Facility::query()->orderBy('name')->get();
-
-        return view('public.rooms.index', [
-            'roomTypes' => $roomTypes,
-            'facilities' => $facilities,
-            'checkInDate' => $checkIn->toDateString(),
-            'checkOutDate' => $checkOut->toDateString(),
-            'filters' => $validated,
-        ]);
-    }
-
-    public function showRoom(Request $request, string $slug): View
-    {
-        $roomType = RoomType::query()
-            ->with('facilities')
-            ->where('slug', $slug)
-            ->where('is_active', true)
-            ->firstOrFail();
-
-        $checkIn = $request->filled('check_in_date')
-            ? Carbon::parse((string) $request->input('check_in_date'))
-            : Carbon::today();
-        $checkOut = $request->filled('check_out_date')
-            ? Carbon::parse((string) $request->input('check_out_date'))
-            : $checkIn->copy()->addDay();
-
-        if ($checkOut->lte($checkIn)) {
-            $checkOut = $checkIn->copy()->addDay();
-        }
-
-        $availableCount = $roomType->availableRoomsCount($checkIn, $checkOut);
-
-        return view('public.rooms.show', [
-            'roomType' => $roomType,
-            'checkInDate' => $checkIn->toDateString(),
-            'checkOutDate' => $checkOut->toDateString(),
-            'availableCount' => $availableCount,
-        ]);
+        return view('home', compact('featuredRoomTypes', 'facilities'));
     }
 }

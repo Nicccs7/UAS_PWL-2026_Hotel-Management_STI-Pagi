@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,11 +16,36 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Admin
+        User::updateOrCreate(
+            ['email' => 'admin@flipshotel.com'],
+            [
+                'name' => 'Administrator Flips Hotel',
+                'phone' => '081200000001',
+                'role' => User::ROLE_ADMIN,
+                'password' => Hash::make('password'),
+            ]
+        );
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // Resepsionis
+        User::updateOrCreate(
+            ['email' => 'resepsionis@flipshotel.com'],
+            [
+                'name' => 'Rina Kusuma',
+                'phone' => '081200000011',
+                'role' => User::ROLE_RECEPTIONIST,
+                'password' => Hash::make('password'),
+            ]
+        );
+
+        User::updateOrCreate(
+            ['email' => 'resepsionis2@flipshotel.com'],
+            [
+                'name' => 'Dimas Pratama',
+                'phone' => '081200000012',
+                'role' => User::ROLE_RECEPTIONIST,
+                'password' => Hash::make('password'),
+            ]
+        );
     }
 }
