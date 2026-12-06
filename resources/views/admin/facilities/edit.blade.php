@@ -1,0 +1,69 @@
+@extends('layouts.admin')
+
+@section('title', 'Edit Fasilitas')
+@section('page_title', 'Edit Fasilitas')
+
+@section('content')
+    <div class="mb-6 flex items-center justify-between">
+        <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#b5705a]">Master Data</p>
+            <h2 class="mt-1 text-2xl font-light text-[#141416]">Edit Fasilitas</h2>
+        </div>
+        <a href="{{ route('admin.facilities.index') }}"
+           class="border border-neutral-300 bg-white px-4 py-2 text-sm text-neutral-700 transition hover:border-[#cb8670] hover:text-[#141416]">
+            &larr; Kembali
+        </a>
+    </div>
+
+    <div class="max-w-xl border border-neutral-200 border-t-2 border-t-[#cb8670] bg-white p-6 sm:p-8">
+        <form method="POST" action="{{ route('admin.facilities.update', $facility) }}" class="space-y-5">
+            @csrf
+            @method('PUT')
+
+            <div>
+                <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-neutral-600">
+                    Nama Fasilitas <span class="text-rose-600">*</span>
+                </label>
+                <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    value="{{ old('name', $facility->name) }}"
+                    required
+                    maxlength="255"
+                    class="mt-2 block w-full border bg-[#faf8f5] px-3.5 py-2.5 text-sm text-[#141416] focus:bg-white focus:outline-none {{ $errors->has('name') ? 'border-rose-400' : 'border-neutral-300 focus:border-[#cb8670]' }}"
+                >
+                @error('name')
+                    <p class="mt-1.5 text-xs text-rose-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label for="icon" class="block text-xs font-semibold uppercase tracking-wider text-neutral-600">
+                    Kode / Nama Ikon <span class="font-normal normal-case text-neutral-400">(opsional)</span>
+                </label>
+                <input
+                    id="icon"
+                    name="icon"
+                    type="text"
+                    value="{{ old('icon', $facility->icon) }}"
+                    maxlength="50"
+                    placeholder="Contoh: wifi, tv, coffee, pool"
+                    class="mt-2 block w-full border bg-[#faf8f5] px-3.5 py-2.5 text-sm text-[#141416] focus:bg-white focus:outline-none {{ $errors->has('icon') ? 'border-rose-400' : 'border-neutral-300 focus:border-[#cb8670]' }}"
+                >
+                @error('icon')
+                    <p class="mt-1.5 text-xs text-rose-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div class="flex items-center gap-3 border-t border-neutral-100 pt-5">
+                <button type="submit" class="bg-[#cb8670] px-6 py-2.5 text-sm font-medium text-white transition hover:bg-[#b5705a]">
+                    Simpan Perubahan
+                </button>
+                <a href="{{ route('admin.facilities.index') }}" class="border border-neutral-300 px-5 py-2.5 text-sm text-neutral-600 transition hover:text-[#141416]">
+                    Batal
+                </a>
+            </div>
+        </form>
+    </div>
+@endsection

@@ -1,0 +1,170 @@
+@extends('layouts.admin')
+
+@section('title', 'Tambah Tipe Kamar')
+@section('page_title', 'Tambah Tipe Kamar')
+
+@section('content')
+    <div class="mb-6 flex items-center justify-between">
+        <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#b5705a]">Manajemen Hotel</p>
+            <h2 class="mt-1 text-2xl font-light text-[#141416]">Tambah Tipe Kamar Baru</h2>
+        </div>
+        <a href="{{ route('admin.room-types.index') }}"
+           class="border border-neutral-300 bg-white px-4 py-2 text-sm text-neutral-700 transition hover:border-[#cb8670] hover:text-[#141416]">
+            &larr; Kembali
+        </a>
+    </div>
+
+    <div class="max-w-3xl border border-neutral-200 border-t-2 border-t-[#cb8670] bg-white p-6 sm:p-8">
+        <form method="POST" action="{{ route('admin.room-types.store') }}" enctype="multipart/form-data" class="space-y-6">
+            @csrf
+
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div class="sm:col-span-2">
+                    <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-neutral-600">
+                        Nama Tipe Kamar <span class="text-rose-600">*</span>
+                    </label>
+                    <input
+                        id="name"
+                        name="name"
+                        type="text"
+                        value="{{ old('name') }}"
+                        required
+                        maxlength="255"
+                        autofocus
+                        placeholder="Contoh: Deluxe Room"
+                        class="mt-2 block w-full border bg-[#faf8f5] px-3.5 py-2.5 text-sm text-[#141416] focus:bg-white focus:outline-none {{ $errors->has('name') ? 'border-rose-400' : 'border-neutral-300 focus:border-[#cb8670]' }}"
+                    >
+                    @error('name')
+                        <p class="mt-1.5 text-xs text-rose-600">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="base_price" class="block text-xs font-semibold uppercase tracking-wider text-neutral-600">
+                        Harga Dasar per Malam (Rp) <span class="text-rose-600">*</span>
+                    </label>
+                    <input
+                        id="base_price"
+                        name="base_price"
+                        type="number"
+                        step="1000"
+                        min="0"
+                        value="{{ old('base_price') }}"
+                        required
+                        placeholder="850000"
+                        class="mt-2 block w-full border bg-[#faf8f5] px-3.5 py-2.5 text-sm text-[#141416] focus:bg-white focus:outline-none {{ $errors->has('base_price') ? 'border-rose-400' : 'border-neutral-300 focus:border-[#cb8670]' }}"
+                    >
+                    @error('base_price')
+                        <p class="mt-1.5 text-xs text-rose-600">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="capacity" class="block text-xs font-semibold uppercase tracking-wider text-neutral-600">
+                        Kapasitas Maksimal (Tamu) <span class="text-rose-600">*</span>
+                    </label>
+                    <input
+                        id="capacity"
+                        name="capacity"
+                        type="number"
+                        min="1"
+                        max="20"
+                        value="{{ old('capacity', 2) }}"
+                        required
+                        class="mt-2 block w-full border bg-[#faf8f5] px-3.5 py-2.5 text-sm text-[#141416] focus:bg-white focus:outline-none {{ $errors->has('capacity') ? 'border-rose-400' : 'border-neutral-300 focus:border-[#cb8670]' }}"
+                    >
+                    @error('capacity')
+                        <p class="mt-1.5 text-xs text-rose-600">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+
+            <div>
+                <label for="description" class="block text-xs font-semibold uppercase tracking-wider text-neutral-600">
+                    Deskripsi <span class="text-rose-600">*</span>
+                </label>
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="4"
+                    required
+                    placeholder="Jelaskan keunggulan, luas kamar, tempat tidur, dan pemandangan tipe kamar ini..."
+                    class="mt-2 block w-full border bg-[#faf8f5] px-3.5 py-2.5 text-sm text-[#141416] focus:bg-white focus:outline-none {{ $errors->has('description') ? 'border-rose-400' : 'border-neutral-300 focus:border-[#cb8670]' }}"
+                >{{ old('description') }}</textarea>
+                @error('description')
+                    <p class="mt-1.5 text-xs text-rose-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label for="image" class="block text-xs font-semibold uppercase tracking-wider text-neutral-600">
+                    Foto Tipe Kamar <span class="font-normal normal-case text-neutral-400">(opsional, JPG/PNG/WEBP maks. 2MB)</span>
+                </label>
+                <input
+                    id="image"
+                    name="image"
+                    type="file"
+                    accept=".jpg,.jpeg,.png,.webp"
+                    class="mt-2 block w-full border border-neutral-300 bg-[#faf8f5] px-3 py-2 text-sm text-neutral-700 file:mr-4 file:border-0 file:bg-[#141416] file:px-4 file:py-1.5 file:text-xs file:font-medium file:text-white hover:file:bg-[#cb8670]"
+                >
+                @error('image')
+                    <p class="mt-1.5 text-xs text-rose-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            {{-- Facilities Checklist --}}
+            <div>
+                <span class="block text-xs font-semibold uppercase tracking-wider text-neutral-600">
+                    Fasilitas Tersedia
+                </span>
+                @if ($facilities->isNotEmpty())
+                    <div class="mt-2.5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                        @foreach ($facilities as $facility)
+                            <label class="flex cursor-pointer items-center gap-2.5 border border-neutral-200 bg-[#faf8f5] px-3 py-2.5 text-sm text-[#141416] transition hover:border-[#cb8670]">
+                                <input
+                                    type="checkbox"
+                                    name="facilities[]"
+                                    value="{{ $facility->id }}"
+                                    @checked(in_array($facility->id, old('facilities', [])))
+                                    class="h-4 w-4 accent-[#cb8670]"
+                                >
+                                <span>{{ $facility->name }}</span>
+                            </label>
+                        @endforeach
+                    </div>
+                @else
+                    <p class="mt-2 border border-dashed border-neutral-200 bg-[#faf8f5] p-3 text-xs text-neutral-500">
+                        Belum ada data fasilitas. Anda dapat menambahkannya di menu
+                        <a href="{{ route('admin.facilities.create') }}" class="font-medium text-[#b5705a] underline">Fasilitas</a>.
+                    </p>
+                @endif
+                @error('facilities')
+                    <p class="mt-1.5 text-xs text-rose-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label class="inline-flex cursor-pointer items-center gap-2.5">
+                    <input
+                        type="checkbox"
+                        name="is_active"
+                        value="1"
+                        @checked(old('is_active', true))
+                        class="h-4 w-4 accent-[#cb8670]"
+                    >
+                    <span class="text-sm text-[#141416]">Aktifkan tipe kamar ini agar tampil di halaman publik</span>
+                </label>
+            </div>
+
+            <div class="flex items-center gap-3 border-t border-neutral-100 pt-5">
+                <button type="submit" class="bg-[#cb8670] px-6 py-2.5 text-sm font-medium text-white transition hover:bg-[#b5705a]">
+                    Simpan Tipe Kamar
+                </button>
+                <a href="{{ route('admin.room-types.index') }}" class="border border-neutral-300 px-5 py-2.5 text-sm text-neutral-600 transition hover:text-[#141416]">
+                    Batal
+                </a>
+            </div>
+        </form>
+    </div>
+@endsection

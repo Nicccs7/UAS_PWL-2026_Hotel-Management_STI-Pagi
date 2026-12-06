@@ -1,6 +1,12 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\FacilityController as AdminFacilityController;
+use App\Http\Controllers\Admin\RoomController as AdminRoomController;
+use App\Http\Controllers\Admin\RoomTypeController as AdminRoomTypeController;
+use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
+use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\Admin\VoucherController as AdminVoucherController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MediaController;
@@ -26,4 +32,10 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')
     ->group(function (): void {
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
-});
+        Route::resource('facilty', AdminFacilityController::class);
+        Route::resource('room-typ', AdminRoomTypeController::class);
+        Route::resource('room', AdminRoomController::class);
+        Route::resource('service', AdminServiceController::class);
+        Route::resource('voucher', AdminVoucherController::class);
+        Route::resource('user', AdminUserController::class);
+    });
