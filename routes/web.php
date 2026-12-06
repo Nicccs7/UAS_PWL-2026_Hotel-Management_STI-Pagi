@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\VoucherController as AdminVoucherController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MediaController;
+use App\Http\Controllers\Receptionist\DashboardController as ReceptionistDashboardController;
 use Illuminate\Support\Facades\Route;
 
 // Public & Media
@@ -38,4 +39,10 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')
         Route::resource('service', AdminServiceController::class);
         Route::resource('voucher', AdminVoucherController::class);
         Route::resource('user', AdminUserController::class);
+    });
+
+// Receptionist
+Route::middleware(['auth', 'role:receptionist'])->prefix('receptionist')->name('receptionist.')
+    ->group(function (): void {
+        Route::get('/dashboard', [ReceptionistDashboardController::class, 'index'])->name('dashboard');
     });
