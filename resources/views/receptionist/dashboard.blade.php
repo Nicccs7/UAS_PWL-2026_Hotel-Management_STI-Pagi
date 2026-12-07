@@ -46,6 +46,10 @@
                 <span class="block text-neutral-400">Check-Out Hari Ini</span>
                 <span class="mt-0.5 block text-base font-medium text-[#cb8670]">{{ $stats['today_check_outs'] }} kamar</span>
             </div>
+            <a href="{{ route('receptionist.reservations.create') }}"
+               class="bg-[#cb8670] px-4 py-3 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#b5705a]">
+                + Walk-In
+            </a>
         </div>
     </div>
 
@@ -147,7 +151,7 @@
                                 @endphp
                                 <tr class="hover:bg-[#faf8f5]/70">
                                     <td class="px-5 py-3.5">
-                                        <p class="font-mono text-xs font-semibold text-[#141416]">{{ $res->booking_code }}</p>
+                                        <a href="{{ route('receptionist.reservations.show', $res) }}" class="font-mono text-xs font-semibold text-[#b5705a] hover:underline">{{ $res->booking_code }}</a>
                                         <p class="font-medium text-[#141416]">{{ $res->customer_name }}</p>
                                         <p class="text-xs text-neutral-500">{{ $res->customer_phone }}</p>
                                     </td>
@@ -204,7 +208,7 @@
                                 @endphp
                                 <tr class="hover:bg-[#faf8f5]/70">
                                     <td class="px-5 py-3.5">
-                                        <p class="font-mono text-xs font-semibold text-[#141416]">{{ $res->booking_code }}</p>
+                                        <a href="{{ route('receptionist.reservations.show', $res) }}" class="font-mono text-xs font-semibold text-[#b5705a] hover:underline">{{ $res->booking_code }}</a>
                                         <p class="font-medium text-[#141416]">{{ $res->customer_name }}</p>
                                     </td>
                                     <td class="px-5 py-3.5">

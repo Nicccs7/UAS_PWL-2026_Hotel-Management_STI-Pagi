@@ -11,15 +11,17 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\Receptionist\DashboardController as ReceptionistDashboardController;
+use App\Http\Controllers\Receptionist\PaymentController as ReceptionistPaymentController;
+use App\Http\Controllers\Receptionist\ReservationController as ReceptionistReservationController;
+use App\Http\Controllers\Receptionist\RoomBoardController as ReceptionistRoomBoardController;
+use App\Http\Controllers\Receptionist\RoomServiceController as ReceptionistRoomServiceController;
 use Illuminate\Support\Facades\Route;
 
-// Public & Media
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/rooms', [HomeController::class, 'rooms'])->name('rooms.index');
 Route::get('/rooms/{slug}', [HomeController::class, 'showRoom'])->name('rooms.show');
 Route::get('/media/{path}', [MediaController::class, 'show'])->where('path', '.*')->name('media.show');
 
-// Authentication
 Route::middleware('guest')->group(function (): void {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.store');
@@ -29,7 +31,6 @@ Route::middleware('guest')->group(function (): void {
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
-// Admin
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')
     ->group(function (): void {
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
@@ -41,8 +42,27 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')
         Route::resource('user', AdminUserController::class);
     });
 
-// Receptionist
 Route::middleware(['auth', 'role:receptionist'])->prefix('receptionist')->name('receptionist.')
     ->group(function (): void {
         Route::get('/dashboard', [ReceptionistDashboardController::class, 'index'])->name('dashboard');
+
+        Route::get('/reservations', [ReceptionistReservationController::class, 'index'])->name('reservations.index');
+        Route::get('/reservations/create', [ReceptionistReservationController::class, 'create'])->name('reservations.create');
+        Route::post('/reservations', [ReceptionistReservationController::class, 'store'])->name('reservations.store');
+        Route::get('/reservations/{reservation}', [ReceptionistReservationController::class, 'show'])->name('reservations.show');
+        Route::post('/reservations/{reservation}/check-in', [ReceptionistReservationController::class, 'checkIn'])->name('reservations.check-in');
+        Route::post('/reservations/{reservation}/check-out', [ReceptionistReservationController::class, 'checkOut'])->name('reservations.check-out');
+        Route::post('/reservations/{reservation}/cancel', [ReceptionistReservationController::class, 'cancel'])->name('reservations.cancel');
+
+        Route::get('/room-board', [ReceptionistRoomBoardController::class, 'index'])->name('room-board.index');
+        Route::patch('/room-board/{room}/status', [ReceptionistRoomBoardController::class, 'updateStatus'])->name('room-board.update-status');
+
+        Route::get('/payments', [ReceptionistPaymentController::class, 'index'])->name('payments.index');
+        Route::post('/reservations/{reservation}/payments', [ReceptionistPaymentController::class, 'store'])->name('payments.store');
+        Route::post('/payments/{payment}/verify', [ReceptionistPaymentController::class, 'verify'])->name('payments.verify');
+        Route::post('/payments/{payment}/reject', [ReceptionistPaymentController::class, 'reject'])->name('payments.reject');
+
+        Route::get('/room-services', [ReceptionistRoomServiceController::class, 'index'])->name('room-services.index');
+        Route::post('/room-services', [ReceptionistRoomServiceController::class, 'store'])->name('room-services.store');
+        Route::patch('/room-services/{serviceOrder}/status', [ReceptionistRoomServiceController::class, 'updateStatus'])->name('room-services.update-status');
     });
