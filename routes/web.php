@@ -8,6 +8,8 @@ use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\VoucherController as AdminVoucherController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Customer\DashboardController as CustomerDashboardController;
+use App\Http\Controllers\Customer\ProfileController as CustomerProfileController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\Receptionist\DashboardController as ReceptionistDashboardController;
@@ -65,4 +67,11 @@ Route::middleware(['auth', 'role:receptionist'])->prefix('receptionist')->name('
         Route::get('/room-services', [ReceptionistRoomServiceController::class, 'index'])->name('room-services.index');
         Route::post('/room-services', [ReceptionistRoomServiceController::class, 'store'])->name('room-services.store');
         Route::patch('/room-services/{serviceOrder}/status', [ReceptionistRoomServiceController::class, 'updateStatus'])->name('room-services.update-status');
+    });
+
+Route::middleware(['auth', 'role:customer'])->prefix('customer')->name('customer.')
+    ->group(function (): void {
+        Route::get('/dashboard', [CustomerDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/profile', [CustomerProfileController::class, 'edit'])->name('profile.edit');
+        Route::put('/profile', [CustomerProfileController::class, 'update'])->name('profile.update');
     });
