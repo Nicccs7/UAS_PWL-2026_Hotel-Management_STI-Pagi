@@ -10,12 +10,12 @@
 
     <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#b5705a]">Promosi &amp; Diskon</p>
-            <h2 class="mt-1 text-2xl font-light text-[#141416]">Daftar Voucher Promo</h2>
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-palatin-dark">Promosi &amp; Diskon</p>
+            <h2 class="mt-1 text-2xl font-light text-palatin-text-dark">Daftar Voucher Promo</h2>
         </div>
 
         <a href="{{ route('admin.vouchers.create') }}"
-           class="inline-flex items-center justify-center gap-2 bg-[#cb8670] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#b5705a]">
+           class="inline-flex items-center justify-center gap-2 bg-palatin-button-light px-5 py-2.5 text-sm font-medium text-white transition hover:bg-palatin-button-dark">
             <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                 <path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z" />
             </svg>
@@ -31,29 +31,29 @@
                 name="search"
                 value="{{ request('search') }}"
                 placeholder="Cari kode atau nama voucher..."
-                class="w-full border border-neutral-300 bg-[#faf8f5] px-3.5 py-2 text-sm text-[#141416] placeholder:text-neutral-400 focus:border-[#cb8670] focus:bg-white focus:outline-none"
+                class="w-full border border-neutral-300 bg-palatin-bg-light px-3.5 py-2 text-sm text-palatin-text-dark placeholder:text-neutral-400 focus:border-palatin focus:bg-white focus:outline-none"
             >
         </div>
         <div class="sm:col-span-3">
-            <select name="discount_type" class="w-full border border-neutral-300 bg-[#faf8f5] px-3.5 py-2 text-sm text-[#141416] focus:border-[#cb8670] focus:bg-white focus:outline-none">
+            <select name="discount_type" class="w-full border border-neutral-300 bg-palatin-bg-light px-3.5 py-2 text-sm text-palatin-text-dark focus:border-palatin focus:bg-white focus:outline-none">
                 <option value="">Semua Tipe Diskon</option>
                 <option value="percentage" @selected(request('discount_type') === 'percentage')>Persentase (%)</option>
                 <option value="fixed" @selected(request('discount_type') === 'fixed')>Nominal Tetap (Rp)</option>
             </select>
         </div>
         <div class="sm:col-span-3">
-            <select name="status" class="w-full border border-neutral-300 bg-[#faf8f5] px-3.5 py-2 text-sm text-[#141416] focus:border-[#cb8670] focus:bg-white focus:outline-none">
+            <select name="status" class="w-full border border-neutral-300 bg-palatin-bg-light px-3.5 py-2 text-sm text-palatin-text-dark focus:border-palatin focus:bg-white focus:outline-none">
                 <option value="">Semua Status</option>
                 <option value="active" @selected(request('status') === 'active')>Aktif</option>
                 <option value="inactive" @selected(request('status') === 'inactive')>Nonaktif</option>
             </select>
         </div>
         <div class="flex items-center gap-2 sm:col-span-2">
-            <button type="submit" class="flex-1 bg-[#141416] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#cb8670]">
+            <button type="submit" class="flex-1 bg-palatin-bg-elevated px-4 py-2 text-sm font-medium text-white transition hover:bg-palatin-button-light">
                 Filter
             </button>
             @if (request()->hasAny(['search', 'discount_type', 'status']))
-                <a href="{{ route('admin.vouchers.index') }}" class="border border-neutral-300 px-3 py-2 text-sm text-neutral-600 transition hover:text-[#141416]">
+                <a href="{{ route('admin.vouchers.index') }}" class="border border-neutral-300 px-3 py-2 text-sm text-neutral-600 transition hover:text-palatin-text-dark">
                     Reset
                 </a>
             @endif
@@ -65,7 +65,7 @@
         @if ($vouchers->isNotEmpty())
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-neutral-200 text-left text-sm">
-                    <thead class="bg-[#faf8f5] text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
+                    <thead class="bg-palatin-bg-light text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
                         <tr>
                             <th class="px-6 py-3.5">Kode &amp; Nama</th>
                             <th class="px-6 py-3.5">Diskon</th>
@@ -84,28 +84,28 @@
                                 $isUpcoming = $validFrom && $today < $validFrom;
                                 $isDepleted = $voucher->quota !== null && $voucher->used_count >= $voucher->quota;
                             @endphp
-                            <tr class="hover:bg-[#faf8f5]/70">
+                            <tr class="hover:bg-palatin-bg-light/70">
                                 <td class="px-6 py-4">
-                                    <span class="inline-block border border-[#cb8670]/50 bg-[#cb8670]/10 px-2 py-0.5 font-mono text-xs font-semibold text-[#9c5b46]">
+                                    <span class="inline-block border border-palatin/50 bg-palatin/10 px-2 py-0.5 font-mono text-xs font-semibold text-palatin-dark">
                                         {{ $voucher->code }}
                                     </span>
-                                    <p class="mt-1 font-medium text-[#141416]">{{ $voucher->name }}</p>
+                                    <p class="mt-1 font-medium text-palatin-text-dark">{{ $voucher->name }}</p>
                                 </td>
                                 <td class="whitespace-nowrap px-6 py-4">
                                     @if ($voucher->discount_type === 'percentage')
-                                        <p class="font-semibold text-[#141416]">{{ rtrim(rtrim(number_format($voucher->discount_value, 2, '.', ''), '0'), '.') }}%</p>
+                                        <p class="font-semibold text-palatin-text-dark">{{ rtrim(rtrim(number_format($voucher->discount_value, 2, '.', ''), '0'), '.') }}%</p>
                                         @if ($voucher->max_discount)
                                             <p class="text-xs text-neutral-500">Maks. Rp {{ number_format($voucher->max_discount, 0, ',', '.') }}</p>
                                         @endif
                                     @else
-                                        <p class="font-semibold text-[#141416]">Rp {{ number_format($voucher->discount_value, 0, ',', '.') }}</p>
+                                        <p class="font-semibold text-palatin-text-dark">Rp {{ number_format($voucher->discount_value, 0, ',', '.') }}</p>
                                         <p class="text-xs text-neutral-500">Potongan langsung</p>
                                     @endif
                                 </td>
                                 <td class="whitespace-nowrap px-6 py-4 text-xs text-neutral-600">
                                     <p>Min. Rp {{ number_format($voucher->min_transaction, 0, ',', '.') }}</p>
                                     <p class="mt-0.5 text-neutral-500">
-                                        Terpakai: <strong class="text-[#141416]">{{ $voucher->used_count }}</strong> / {{ $voucher->quota ?? '∞' }}
+                                        Terpakai: <strong class="text-palatin-text-dark">{{ $voucher->used_count }}</strong> / {{ $voucher->quota ?? '∞' }}
                                     </p>
                                 </td>
                                 <td class="whitespace-nowrap px-6 py-4 text-xs text-neutral-600">
@@ -137,7 +137,7 @@
                                 <td class="whitespace-nowrap px-6 py-4 text-right">
                                     <div class="inline-flex items-center gap-2">
                                         <a href="{{ route('admin.vouchers.edit', $voucher) }}"
-                                           class="border border-neutral-300 px-3 py-1.5 text-xs font-medium text-[#141416] transition hover:border-[#cb8670] hover:text-[#b5705a]">
+                                           class="border border-neutral-300 px-3 py-1.5 text-xs font-medium text-palatin-text-dark transition hover:border-palatin hover:text-palatin-dark">
                                             Edit
                                         </a>
                                         <form method="POST" action="{{ route('admin.vouchers.destroy', $voucher) }}"

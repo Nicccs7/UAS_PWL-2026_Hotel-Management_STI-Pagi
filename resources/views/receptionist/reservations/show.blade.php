@@ -40,7 +40,7 @@
     <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
             <div class="flex flex-wrap items-center gap-3">
-                <h2 class="font-mono text-2xl font-semibold text-[#141416]">{{ $reservation->booking_code }}</h2>
+                <h2 class="font-mono text-2xl font-semibold text-palatin-text-dark">{{ $reservation->booking_code }}</h2>
                 <span class="border px-3 py-0.5 text-xs font-medium {{ $meta['class'] }}">
                     {{ $meta['label'] }}
                 </span>
@@ -54,7 +54,7 @@
         </div>
 
         <a href="{{ route('receptionist.reservations.index') }}"
-           class="border border-neutral-300 bg-white px-4 py-2 text-sm text-neutral-700 transition hover:border-[#cb8670] hover:text-[#141416]">
+           class="border border-neutral-300 bg-white px-4 py-2 text-sm text-neutral-700 transition hover:border-palatin hover:text-palatin-text-dark">
             &larr; Daftar Reservasi
         </a>
     </div>
@@ -63,14 +63,14 @@
         {{-- Left Main Info --}}
         <div class="space-y-6 lg:col-span-8">
             {{-- Guest & Stay Details --}}
-            <section class="border border-neutral-200 border-t-2 border-t-[#cb8670] bg-white p-6">
-                <h3 class="text-base font-medium text-[#141416]">Informasi Tamu &amp; Kamar</h3>
+            <section class="border border-neutral-200 border-t-2 border-t-palatin bg-white p-6">
+                <h3 class="text-base font-medium text-palatin-text-dark">Informasi Tamu &amp; Kamar</h3>
 
                 <div class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 text-sm">
                     <div class="space-y-2.5">
                         <div>
                             <p class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Nama Tamu</p>
-                            <p class="font-medium text-[#141416]">{{ $reservation->customer_name }}</p>
+                            <p class="font-medium text-palatin-text-dark">{{ $reservation->customer_name }}</p>
                         </div>
                         <div>
                             <p class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Kontak</p>
@@ -88,7 +88,7 @@
                     <div class="space-y-2.5">
                         <div>
                             <p class="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Tipe &amp; Unit Kamar</p>
-                            <p class="font-medium text-[#141416]">{{ $reservation->roomType?->name ?? '-' }}</p>
+                            <p class="font-medium text-palatin-text-dark">{{ $reservation->roomType?->name ?? '-' }}</p>
                             <p class="text-xs text-neutral-500">
                                 {{ $reservation->room ? 'Kamar No. '.$reservation->room->room_number.' (Lantai '.$reservation->room->floor.')' : 'Belum di-assign ke unit kamar' }}
                             </p>
@@ -125,13 +125,13 @@
             {{-- Payment History --}}
             <section class="border border-neutral-200 bg-white">
                 <div class="border-b border-neutral-200 px-6 py-4">
-                    <h3 class="text-base font-medium text-[#141416]">Riwayat Pembayaran</h3>
+                    <h3 class="text-base font-medium text-palatin-text-dark">Riwayat Pembayaran</h3>
                 </div>
 
                 @if ($reservation->payments->isNotEmpty())
                     <div class="overflow-x-auto">
                         <table class="min-w-full divide-y divide-neutral-200 text-left text-sm">
-                            <thead class="bg-[#faf8f5] text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
+                            <thead class="bg-palatin-bg-light text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
                                 <tr>
                                     <th class="px-5 py-3">Kode</th>
                                     <th class="px-5 py-3">Metode / Tipe</th>
@@ -147,14 +147,14 @@
                                     @endphp
                                     <tr>
                                         <td class="px-5 py-3.5">
-                                            <p class="font-mono text-xs font-semibold text-[#141416]">{{ $payment->payment_code }}</p>
+                                            <p class="font-mono text-xs font-semibold text-palatin-text-dark">{{ $payment->payment_code }}</p>
                                             <p class="text-[11px] text-neutral-400">{{ $payment->paid_at?->format('d M Y H:i') }}</p>
                                         </td>
                                         <td class="px-5 py-3.5 text-xs text-neutral-600">
-                                            <p class="font-medium text-[#141416]">{{ $methodLabels[$payment->payment_method] ?? $payment->payment_method }}</p>
+                                            <p class="font-medium text-palatin-text-dark">{{ $methodLabels[$payment->payment_method] ?? $payment->payment_method }}</p>
                                             <p class="uppercase text-neutral-400">{{ $payment->payment_type }}</p>
                                         </td>
-                                        <td class="whitespace-nowrap px-5 py-3.5 font-medium text-[#141416]">
+                                        <td class="whitespace-nowrap px-5 py-3.5 font-medium text-palatin-text-dark">
                                             Rp {{ number_format($payment->amount, 0, ',', '.') }}
                                         </td>
                                         <td class="whitespace-nowrap px-5 py-3.5">
@@ -166,7 +166,7 @@
                                             <div class="inline-flex items-center gap-1.5">
                                                 @if ($payment->proofImageUrl())
                                                     <a href="{{ $payment->proofImageUrl() }}" target="_blank"
-                                                       class="border border-neutral-300 px-2.5 py-1 text-xs text-neutral-700 hover:border-[#cb8670]">
+                                                       class="border border-neutral-300 px-2.5 py-1 text-xs text-neutral-700 hover:border-palatin">
                                                         Bukti
                                                     </a>
                                                 @endif
@@ -200,13 +200,13 @@
             {{-- Service Orders --}}
             <section class="border border-neutral-200 bg-white">
                 <div class="border-b border-neutral-200 px-6 py-4">
-                    <h3 class="text-base font-medium text-[#141416]">Layanan &amp; Room Service</h3>
+                    <h3 class="text-base font-medium text-palatin-text-dark">Layanan &amp; Room Service</h3>
                 </div>
 
                 @if ($reservation->serviceOrders->isNotEmpty())
                     <div class="overflow-x-auto">
                         <table class="min-w-full divide-y divide-neutral-200 text-left text-sm">
-                            <thead class="bg-[#faf8f5] text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
+                            <thead class="bg-palatin-bg-light text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
                                 <tr>
                                     <th class="px-5 py-3">Layanan</th>
                                     <th class="px-5 py-3">Tipe</th>
@@ -221,7 +221,7 @@
                                     @endphp
                                     <tr>
                                         <td class="px-5 py-3.5">
-                                            <p class="font-medium text-[#141416]">
+                                            <p class="font-medium text-palatin-text-dark">
                                                 {{ $order->service?->name ?? '-' }} &times; {{ $order->quantity }}
                                             </p>
                                             @if ($order->notes)
@@ -231,7 +231,7 @@
                                         <td class="whitespace-nowrap px-5 py-3.5 text-xs text-neutral-500">
                                             {{ $order->order_type === 'booking_addon' ? 'Add-On Booking' : 'Room Service' }}
                                         </td>
-                                        <td class="whitespace-nowrap px-5 py-3.5 font-medium text-[#141416]">
+                                        <td class="whitespace-nowrap px-5 py-3.5 font-medium text-palatin-text-dark">
                                             Rp {{ number_format($order->subtotal, 0, ',', '.') }}
                                         </td>
                                         <td class="whitespace-nowrap px-5 py-3.5">
@@ -250,13 +250,13 @@
 
                 {{-- Quick Room Service Form when Checked In --}}
                 @if ($reservation->canOrderRoomService() && $roomServices->isNotEmpty())
-                    <form method="POST" action="{{ route('receptionist.room-services.store') }}" class="border-t border-neutral-200 bg-[#faf8f5] p-5">
+                    <form method="POST" action="{{ route('receptionist.room-services.store') }}" class="border-t border-neutral-200 bg-palatin-bg-light p-5">
                         @csrf
                         <input type="hidden" name="reservation_id" value="{{ $reservation->id }}">
                         <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-neutral-600">Tambah Pesanan Room Service</p>
                         <div class="grid grid-cols-1 gap-3 sm:grid-cols-12">
                             <div class="sm:col-span-5">
-                                <select name="service_id" required class="w-full border border-neutral-300 bg-white px-3 py-2 text-sm focus:border-[#cb8670] focus:outline-none">
+                                <select name="service_id" required class="w-full border border-neutral-300 bg-white px-3 py-2 text-sm focus:border-palatin focus:outline-none">
                                     <option value="">-- Pilih Layanan --</option>
                                     @foreach ($roomServices as $svc)
                                         <option value="{{ $svc->id }}">{{ $svc->name }} (Rp {{ number_format($svc->price, 0, ',', '.') }})</option>
@@ -265,14 +265,14 @@
                             </div>
                             <div class="sm:col-span-2">
                                 <input type="number" name="quantity" value="1" min="1" max="50" required
-                                       class="w-full border border-neutral-300 bg-white px-3 py-2 text-sm focus:border-[#cb8670] focus:outline-none">
+                                       class="w-full border border-neutral-300 bg-white px-3 py-2 text-sm focus:border-palatin focus:outline-none">
                             </div>
                             <div class="sm:col-span-3">
                                 <input type="text" name="notes" placeholder="Catatan..."
-                                       class="w-full border border-neutral-300 bg-white px-3 py-2 text-sm focus:border-[#cb8670] focus:outline-none">
+                                       class="w-full border border-neutral-300 bg-white px-3 py-2 text-sm focus:border-palatin focus:outline-none">
                             </div>
                             <div class="sm:col-span-2">
-                                <button type="submit" class="w-full bg-[#141416] px-3 py-2 text-sm font-medium text-white hover:bg-[#cb8670]">
+                                <button type="submit" class="w-full bg-palatin-bg-elevated px-3 py-2 text-sm font-medium text-white hover:bg-palatin-button-light">
                                     Tambah
                                 </button>
                             </div>
@@ -285,17 +285,17 @@
         {{-- Right Actions & Billing Column --}}
         <div class="space-y-6 lg:col-span-4">
             {{-- Billing Summary --}}
-            <section class="border border-neutral-200 border-t-2 border-t-[#141416] bg-white p-6">
-                <h3 class="text-base font-medium text-[#141416]">Ringkasan Tagihan</h3>
+            <section class="border border-neutral-200 border-t-2 border-t-palatin-bg-elevated bg-white p-6">
+                <h3 class="text-base font-medium text-palatin-text-dark">Ringkasan Tagihan</h3>
 
                 <dl class="mt-4 space-y-2.5 text-sm">
                     <div class="flex justify-between">
                         <dt class="text-neutral-500">Kamar ({{ $reservation->total_nights }} mlm)</dt>
-                        <dd class="font-medium text-[#141416]">Rp {{ number_format($reservation->room_subtotal, 0, ',', '.') }}</dd>
+                        <dd class="font-medium text-palatin-text-dark">Rp {{ number_format($reservation->room_subtotal, 0, ',', '.') }}</dd>
                     </div>
                     <div class="flex justify-between">
                         <dt class="text-neutral-500">Layanan / Room Service</dt>
-                        <dd class="font-medium text-[#141416]">Rp {{ number_format($reservation->service_subtotal, 0, ',', '.') }}</dd>
+                        <dd class="font-medium text-palatin-text-dark">Rp {{ number_format($reservation->service_subtotal, 0, ',', '.') }}</dd>
                     </div>
                     @if ($reservation->discount_amount > 0)
                         <div class="flex justify-between text-emerald-700">
@@ -321,7 +321,7 @@
             {{-- Front Office Action: Check-In --}}
             @if ($canCheckIn)
                 <section class="border border-neutral-200 border-t-2 border-t-emerald-600 bg-white p-6">
-                    <h3 class="text-base font-medium text-[#141416]">Proses Check-In</h3>
+                    <h3 class="text-base font-medium text-palatin-text-dark">Proses Check-In</h3>
                     <p class="mt-1 text-xs text-neutral-500">Pilih unit kamar yang tersedia untuk menempatkan tamu.</p>
 
                     <form method="POST" action="{{ route('receptionist.reservations.check-in', $reservation) }}" class="mt-4 space-y-4">
@@ -331,7 +331,7 @@
                                 Unit Kamar <span class="text-rose-600">*</span>
                             </label>
                             <select id="room_id" name="room_id" required
-                                    class="mt-1.5 block w-full border border-neutral-300 bg-[#faf8f5] px-3 py-2 text-sm focus:border-[#cb8670] focus:bg-white focus:outline-none">
+                                    class="mt-1.5 block w-full border border-neutral-300 bg-palatin-bg-light px-3 py-2 text-sm focus:border-palatin focus:bg-white focus:outline-none">
                                 <option value="">-- Pilih Kamar --</option>
                                 @foreach ($assignableRooms as $room)
                                     <option value="{{ $room->id }}">Kamar {{ $room->room_number }} (Lantai {{ $room->floor }})</option>
@@ -347,7 +347,7 @@
                             <input id="checkin_id_number" name="customer_id_number" type="text"
                                    value="{{ old('customer_id_number', $reservation->customer_id_number) }}"
                                    placeholder="Verifikasi identitas tamu"
-                                   class="mt-1.5 block w-full border border-neutral-300 bg-[#faf8f5] px-3 py-2 text-sm focus:border-[#cb8670] focus:bg-white focus:outline-none">
+                                   class="mt-1.5 block w-full border border-neutral-300 bg-palatin-bg-light px-3 py-2 text-sm focus:border-palatin focus:bg-white focus:outline-none">
                         </div>
 
                         <button type="submit" @disabled($assignableRooms->isEmpty())
@@ -360,8 +360,8 @@
 
             {{-- Front Office Action: Check-Out --}}
             @if ($reservation->status === 'checked_in')
-                <section class="border border-neutral-200 border-t-2 border-t-[#cb8670] bg-white p-6">
-                    <h3 class="text-base font-medium text-[#141416]">Proses Check-Out</h3>
+                <section class="border border-neutral-200 border-t-2 border-t-palatin bg-white p-6">
+                    <h3 class="text-base font-medium text-palatin-text-dark">Proses Check-Out</h3>
                     @if ($remaining > 0.01)
                         <p class="mt-2 border-l-2 border-rose-500 bg-rose-50 px-3 py-2 text-xs text-rose-800">
                             Masih ada sisa tagihan <strong>Rp {{ number_format($remaining, 0, ',', '.') }}</strong>. Catat pelunasan di bawah sebelum Check-Out.
@@ -376,7 +376,7 @@
                           onsubmit="return confirm('Proses Check-Out untuk {{ addslashes($reservation->customer_name) }}?');">
                         @csrf
                         <button type="submit"
-                                class="w-full bg-[#cb8670] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#b5705a]">
+                                class="w-full bg-palatin-button-light px-4 py-2.5 text-sm font-medium text-white transition hover:bg-palatin-button-dark">
                             Proses Check-Out
                         </button>
                     </form>
@@ -386,7 +386,7 @@
             {{-- Direct Payment Form (when balance remaining & active) --}}
             @if ($remaining > 0.01 && ! in_array($reservation->status, ['cancelled', 'checked_out'], true))
                 <section class="border border-neutral-200 bg-white p-6">
-                    <h3 class="text-base font-medium text-[#141416]">Catat Pembayaran Langsung</h3>
+                    <h3 class="text-base font-medium text-palatin-text-dark">Catat Pembayaran Langsung</h3>
                     <form method="POST" action="{{ route('receptionist.payments.store', $reservation) }}" class="mt-4 space-y-3.5">
                         @csrf
                         <div>
@@ -395,14 +395,14 @@
                             </label>
                             <input id="pay_amount" name="amount" type="number" step="1000" min="1000" max="{{ (int) ceil($remaining) }}"
                                    value="{{ old('amount', (int) ceil($remaining)) }}" required
-                                   class="mt-1.5 block w-full border border-neutral-300 bg-[#faf8f5] px-3 py-2 text-sm focus:border-[#cb8670] focus:bg-white focus:outline-none">
+                                   class="mt-1.5 block w-full border border-neutral-300 bg-palatin-bg-light px-3 py-2 text-sm focus:border-palatin focus:bg-white focus:outline-none">
                             @error('amount') <p class="mt-1 text-xs text-rose-600">{{ $message }}</p> @enderror
                         </div>
 
                         <div class="grid grid-cols-2 gap-3">
                             <div>
                                 <label for="pay_type" class="block text-xs font-semibold uppercase tracking-wider text-neutral-600">Tipe</label>
-                                <select id="pay_type" name="payment_type" class="mt-1.5 block w-full border border-neutral-300 bg-[#faf8f5] px-2.5 py-2 text-sm focus:border-[#cb8670] focus:outline-none">
+                                <select id="pay_type" name="payment_type" class="mt-1.5 block w-full border border-neutral-300 bg-palatin-bg-light px-2.5 py-2 text-sm focus:border-palatin focus:outline-none">
                                     <option value="settlement">Pelunasan</option>
                                     <option value="full">Full</option>
                                     <option value="dp">DP</option>
@@ -410,7 +410,7 @@
                             </div>
                             <div>
                                 <label for="pay_method" class="block text-xs font-semibold uppercase tracking-wider text-neutral-600">Metode</label>
-                                <select id="pay_method" name="payment_method" class="mt-1.5 block w-full border border-neutral-300 bg-[#faf8f5] px-2.5 py-2 text-sm focus:border-[#cb8670] focus:outline-none">
+                                <select id="pay_method" name="payment_method" class="mt-1.5 block w-full border border-neutral-300 bg-palatin-bg-light px-2.5 py-2 text-sm focus:border-palatin focus:outline-none">
                                     <option value="cash">Tunai</option>
                                     <option value="qris">QRIS</option>
                                     <option value="bank_transfer">Transfer</option>
@@ -421,10 +421,10 @@
                         <div>
                             <label for="pay_notes" class="block text-xs font-semibold uppercase tracking-wider text-neutral-600">Catatan</label>
                             <input id="pay_notes" name="notes" type="text" placeholder="Opsional"
-                                   class="mt-1.5 block w-full border border-neutral-300 bg-[#faf8f5] px-3 py-2 text-sm focus:border-[#cb8670] focus:bg-white focus:outline-none">
+                                   class="mt-1.5 block w-full border border-neutral-300 bg-palatin-bg-light px-3 py-2 text-sm focus:border-palatin focus:bg-white focus:outline-none">
                         </div>
 
-                        <button type="submit" class="w-full bg-[#141416] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#cb8670]">
+                        <button type="submit" class="w-full bg-palatin-bg-elevated px-4 py-2.5 text-sm font-medium text-white transition hover:bg-palatin-button-light">
                             Simpan Pembayaran
                         </button>
                     </form>

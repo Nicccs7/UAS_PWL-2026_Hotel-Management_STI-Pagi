@@ -32,7 +32,7 @@
                 placeholder="Nama lengkap Anda"
                 aria-invalid="{{ $errors->has('name') ? 'true' : 'false' }}"
                 @error('name') aria-describedby="name-error" @enderror
-                class="mt-1.5 block w-full border bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-500 transition focus:bg-white/[0.07] focus:outline-none {{ $errors->has('name') ? 'border-rose-400 focus:border-rose-400' : 'border-white/15 hover:border-white/30 focus:border-[#cb8670]' }}"
+                class="mt-1.5 block w-full border bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-500 transition focus:bg-white/[0.07] focus:outline-none {{ $errors->has('name') ? 'border-rose-400 focus:border-rose-400' : 'border-white/15 hover:border-white/30 focus:border-palatin' }}"
             >
             @error('name')
                 <p id="name-error" class="mt-1.5 text-xs text-rose-300" role="alert">
@@ -57,7 +57,7 @@
                 placeholder="nama@email.com"
                 aria-invalid="{{ $errors->has('email') ? 'true' : 'false' }}"
                 @error('email') aria-describedby="email-error" @enderror
-                class="mt-1.5 block w-full border bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-500 transition focus:bg-white/[0.07] focus:outline-none {{ $errors->has('email') ? 'border-rose-400 focus:border-rose-400' : 'border-white/15 hover:border-white/30 focus:border-[#cb8670]' }}"
+                class="mt-1.5 block w-full border bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-500 transition focus:bg-white/[0.07] focus:outline-none {{ $errors->has('email') ? 'border-rose-400 focus:border-rose-400' : 'border-white/15 hover:border-white/30 focus:border-palatin' }}"
             >
             @error('email')
                 <p id="email-error" class="mt-1.5 text-xs text-rose-300" role="alert">
@@ -82,7 +82,7 @@
                 placeholder="081234567890"
                 aria-invalid="{{ $errors->has('phone') ? 'true' : 'false' }}"
                 @error('phone') aria-describedby="phone-error" @enderror
-                class="mt-1.5 block w-full border bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-500 transition focus:bg-white/[0.07] focus:outline-none {{ $errors->has('phone') ? 'border-rose-400 focus:border-rose-400' : 'border-white/15 hover:border-white/30 focus:border-[#cb8670]' }}"
+                class="mt-1.5 block w-full border bg-white/[0.04] px-3.5 py-2.5 text-sm text-white placeholder:text-neutral-500 transition focus:bg-white/[0.07] focus:outline-none {{ $errors->has('phone') ? 'border-rose-400 focus:border-rose-400' : 'border-white/15 hover:border-white/30 focus:border-palatin' }}"
             >
             @error('phone')
                 <p id="phone-error" class="mt-1.5 text-xs text-rose-300" role="alert">
@@ -107,7 +107,7 @@
                     placeholder="Minimal 8 karakter"
                     aria-invalid="{{ $errors->has('password') ? 'true' : 'false' }}"
                     @error('password') aria-describedby="password-error" @enderror
-                    class="block w-full border bg-white/[0.04] py-2.5 pl-3.5 pr-11 text-sm text-white placeholder:text-neutral-500 transition focus:bg-white/[0.07] focus:outline-none {{ $errors->has('password') ? 'border-rose-400 focus:border-rose-400' : 'border-white/15 hover:border-white/30 focus:border-[#cb8670]' }}"
+                    class="block w-full border bg-white/[0.04] py-2.5 pl-3.5 pr-11 text-sm text-white placeholder:text-neutral-500 transition focus:bg-white/[0.07] focus:outline-none {{ $errors->has('password') ? 'border-rose-400 focus:border-rose-400' : 'border-white/15 hover:border-white/30 focus:border-palatin' }}"
                 >
                 <button
                     type="button"
@@ -150,7 +150,7 @@
                     autocomplete="new-password"
                     placeholder="Ulangi kata sandi"
                     aria-invalid="{{ $errors->has('password_confirmation') ? 'true' : 'false' }}"
-                    class="block w-full border border-white/15 bg-white/[0.04] py-2.5 pl-3.5 pr-11 text-sm text-white placeholder:text-neutral-500 transition hover:border-white/30 focus:border-[#cb8670] focus:bg-white/[0.07] focus:outline-none"
+                    class="block w-full border border-white/15 bg-white/[0.04] py-2.5 pl-3.5 pr-11 text-sm text-white placeholder:text-neutral-500 transition hover:border-white/30 focus:border-palatin focus:bg-white/[0.07] focus:outline-none"
                 >
                 <button
                     type="button"
@@ -174,7 +174,7 @@
         {{-- Submit --}}
         <button
             type="submit"
-            class="mt-2 flex w-full items-center justify-center bg-[#cb8670] px-5 py-3 text-sm font-medium tracking-wide text-white transition hover:bg-[#b5705a] focus:outline-none focus:ring-2 focus:ring-[#cb8670]/60 focus:ring-offset-2 focus:ring-offset-[#0d0d0e] disabled:cursor-not-allowed disabled:opacity-70"
+            class="mt-2 flex w-full items-center justify-center bg-palatin-button-light px-5 py-3 text-sm font-medium tracking-wide text-white transition hover:bg-palatin-button-dark focus:outline-none focus:ring-2 focus:ring-palatin/60 focus:ring-offset-2 focus:ring-offset-palatin-bg-elevated disabled:cursor-not-allowed disabled:opacity-70"
         >
             <span data-submit-label>Daftar</span>
             <span data-submit-loading class="hidden items-center gap-2">
@@ -189,7 +189,7 @@
 
     <div class="mt-7 border-t border-white/10 pt-6 text-center text-sm text-neutral-400">
         Sudah punya akun?
-        <a href="{{ route('login') }}" class="font-medium text-[#cb8670] transition hover:text-white">
+        <a href="{{ route('login') }}" class="font-medium text-palatin transition hover:text-white">
             Masuk di sini
         </a>
     </div>

@@ -7,30 +7,15 @@
 
     <title>@yield('title', 'Beranda') &mdash; {{ config('app.name', 'Flips Hotel') }}</title>
 
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:300,400,500,600,700" rel="stylesheet" />
-
-    @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @else
-        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-        <style type="text/tailwindcss">
-            @theme {
-                --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-                --color-palatin: #cb8670;
-                --color-palatin-dark: #b5705a;
-                --color-palatin-ink: #0f0f10;
-            }
-        </style>
-    @endif
+    @include('layouts.partials.styles')
 </head>
-<body class="min-h-screen flex flex-col bg-[#faf8f5] font-sans text-[#141416] antialiased selection:bg-[#cb8670]/25 selection:text-[#141416]">
+<body class="min-h-screen flex flex-col bg-palatin-bg-light font-sans text-palatin-text-dark antialiased selection:bg-palatin/25 selection:text-palatin-text-dark">
     {{-- Sticky Top Navbar (The Palatin Style) --}}
-    <header class="sticky top-0 z-50 w-full border-b border-[#cb8670]/45 bg-[#0c0c0d]/95 text-white backdrop-blur-sm">
+    <header class="sticky top-0 z-50 w-full border-b border-palatin/45 bg-palatin-dark/95 text-white backdrop-blur-sm">
         <div class="mx-auto flex h-20 max-w-6xl items-center justify-between px-5 sm:px-8">
             {{-- Brand --}}
             <a href="{{ route('home') }}" class="group inline-flex items-center gap-3 focus:outline-none">
-                <svg class="h-8 w-10 text-[#cb8670] transition group-hover:opacity-90" viewBox="0 0 44 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <svg class="h-8 w-10 text-palatin transition group-hover:opacity-90" viewBox="0 0 44 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                     <rect x="7" y="7" width="16" height="16" transform="rotate(45 15 15)" />
                     <rect x="17" y="7" width="16" height="16" transform="rotate(45 25 15)" />
                 </svg>
@@ -42,7 +27,7 @@
             {{-- Desktop Center Nav --}}
             <nav class="hidden lg:flex items-center gap-1 text-sm">
                 <a href="{{ route('home') }}"
-                   class="px-4 py-2 font-medium transition {{ request()->routeIs('home') ? 'bg-[#cb8670] text-white' : 'text-neutral-300 hover:text-white' }}">
+                   class="px-4 py-2 font-medium transition {{ request()->routeIs('home') ? 'bg-palatin text-white' : 'text-neutral-300 hover:text-white' }}">
                     Beranda
                 </a>
                 <a href="{{ route('home') }}#tentang" class="px-4 py-2 text-neutral-300 transition hover:text-white">
@@ -67,24 +52,24 @@
                     </span>
                     @if (Route::has(auth()->user()->dashboardRouteName()))
                         <a href="{{ route(auth()->user()->dashboardRouteName()) }}"
-                           class="border border-[#cb8670]/60 px-4 py-2 font-medium text-[#cb8670] transition hover:bg-[#cb8670] hover:text-white">
+                           class="border border-palatin/60 px-4 py-2 font-medium text-palatin transition hover:bg-palatin-button-light hover:text-white">
                             Dashboard
                         </a>
                     @endif
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit"
-                                class="bg-[#cb8670] px-4 py-2 font-medium text-white transition hover:bg-[#b5705a]">
+                                class="bg-palatin-button-light px-4 py-2 font-medium text-white transition hover:bg-palatin-button-dark">
                             Keluar
                         </button>
                     </form>
                 @else
                     <a href="{{ route('login') }}"
-                       class="px-3.5 py-2 text-neutral-200 transition hover:text-[#cb8670]">
+                       class="px-3.5 py-2 text-neutral-200 transition hover:text-palatin">
                         Masuk
                     </a>
                     <a href="{{ route('register') }}"
-                       class="bg-[#cb8670] px-5 py-2.5 font-medium tracking-wide text-white transition hover:bg-[#b5705a]">
+                       class="bg-palatin-button-light px-5 py-2.5 font-medium tracking-wide text-white transition hover:bg-palatin-button-dark">
                         Buat Reservasi
                     </a>
                 @endauth
@@ -96,7 +81,7 @@
                 id="mobile-menu-toggle"
                 aria-label="Buka menu navigasi"
                 aria-expanded="false"
-                class="inline-flex lg:hidden items-center justify-center border border-white/15 p-2 text-neutral-200 transition hover:border-[#cb8670] hover:text-white"
+                class="inline-flex lg:hidden items-center justify-center border border-white/15 p-2 text-neutral-200 transition hover:border-palatin hover:text-white"
             >
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
@@ -105,9 +90,9 @@
         </div>
 
         {{-- Mobile Dropdown Nav --}}
-        <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-[#0c0c0d] px-5 pb-5 pt-3">
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-palatin-dark px-5 pb-5 pt-3">
             <nav class="flex flex-col space-y-1 text-sm">
-                <a href="{{ route('home') }}" class="bg-[#cb8670] px-3.5 py-2.5 font-medium text-white">Beranda</a>
+                <a href="{{ route('home') }}" class="bg-palatin px-3.5 py-2.5 font-medium text-white">Beranda</a>
                 <a href="{{ route('home') }}#tentang" class="px-3.5 py-2.5 text-neutral-300 hover:bg-white/5 hover:text-white">Tentang</a>
                 <a href="{{ route('home') }}#kamar" class="px-3.5 py-2.5 text-neutral-300 hover:bg-white/5 hover:text-white">Kamar</a>
                 <a href="{{ route('home') }}#fasilitas" class="px-3.5 py-2.5 text-neutral-300 hover:bg-white/5 hover:text-white">Fasilitas</a>
@@ -119,13 +104,13 @@
                     <p class="px-1 text-xs text-neutral-400">Masuk sebagai <span class="text-white">{{ auth()->user()->name }}</span></p>
                     @if (Route::has(auth()->user()->dashboardRouteName()))
                         <a href="{{ route(auth()->user()->dashboardRouteName()) }}"
-                           class="border border-[#cb8670]/60 px-4 py-2.5 text-center font-medium text-[#cb8670]">
+                           class="border border-palatin/60 px-4 py-2.5 text-center font-medium text-palatin">
                             Dashboard
                         </a>
                     @endif
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button type="submit" class="w-full bg-[#cb8670] px-4 py-2.5 font-medium text-white">
+                        <button type="submit" class="w-full bg-palatin-button-light px-4 py-2.5 font-medium text-white">
                             Keluar
                         </button>
                     </form>
@@ -133,7 +118,7 @@
                     <a href="{{ route('login') }}" class="border border-white/15 px-4 py-2.5 text-center text-white">
                         Masuk
                     </a>
-                    <a href="{{ route('register') }}" class="bg-[#cb8670] px-4 py-2.5 text-center font-medium text-white">
+                    <a href="{{ route('register') }}" class="bg-palatin-button-light px-4 py-2.5 text-center font-medium text-white">
                         Buat Reservasi
                     </a>
                 @endauth
@@ -147,12 +132,12 @@
     </main>
 
     {{-- Minimal Dark Footer --}}
-    <footer class="border-t border-[#cb8670]/35 bg-[#0c0c0d] text-neutral-400">
+    <footer class="border-t border-palatin/35 bg-palatin-bg-dark2 text-neutral-400">
         <div class="mx-auto max-w-6xl px-5 py-12 sm:px-8">
             <div class="grid grid-cols-1 gap-10 md:grid-cols-3">
                 <div>
                     <a href="{{ route('home') }}" class="inline-flex items-center gap-3">
-                        <svg class="h-7 w-9 text-[#cb8670]" viewBox="0 0 44 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <svg class="h-7 w-9 text-palatin" viewBox="0 0 44 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                             <rect x="7" y="7" width="16" height="16" transform="rotate(45 15 15)" />
                             <rect x="17" y="7" width="16" height="16" transform="rotate(45 25 15)" />
                         </svg>
@@ -166,7 +151,7 @@
                 </div>
 
                 <div>
-                    <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-[#cb8670]">Navigasi</h3>
+                    <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-palatin">Navigasi</h3>
                     <ul class="mt-4 space-y-2.5 text-sm">
                         <li><a href="{{ route('home') }}" class="transition hover:text-white">Beranda</a></li>
                         <li><a href="{{ route('home') }}#tentang" class="transition hover:text-white">Tentang Kami</a></li>
@@ -176,7 +161,7 @@
                 </div>
 
                 <div>
-                    <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-[#cb8670]">Kontak</h3>
+                    <h3 class="text-xs font-semibold uppercase tracking-[0.2em] text-palatin">Kontak</h3>
                     <ul class="mt-4 space-y-2.5 text-sm">
                         <li>Jl. Sudirman Kav. 88, Jakarta Pusat</li>
                         <li>Telepon: (021) 555-0188</li>
@@ -189,8 +174,8 @@
             <div class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-neutral-500 sm:flex-row">
                 <p>&copy; {{ date('Y') }} {{ config('app.name', 'Flips Hotel') }}. Seluruh hak cipta dilindungi.</p>
                 <div class="flex items-center gap-4">
-                    <a href="{{ route('login') }}" class="transition hover:text-[#cb8670]">Masuk</a>
-                    <a href="{{ route('register') }}" class="transition hover:text-[#cb8670]">Daftar</a>
+                    <a href="{{ route('login') }}" class="transition hover:text-palatin">Masuk</a>
+                    <a href="{{ route('register') }}" class="transition hover:text-palatin">Daftar</a>
                 </div>
             </div>
         </div>

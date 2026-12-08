@@ -74,7 +74,7 @@
     @endphp
 
     {{-- Full-Screen Hero Section (The Palatin Signature) --}}
-    <section class="relative flex min-h-[82vh] items-center justify-center overflow-hidden bg-[#141416]">
+    <section class="relative flex min-h-[82vh] items-center justify-center overflow-hidden bg-palatin-bg-elevated">
         <img
             src="{{ asset('images/home/hero-resort.jpg') }}"
             alt="{{ config('app.name', 'Flips Hotel') }} Pool Deck"
@@ -83,8 +83,8 @@
         <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/45 to-black/65"></div>
 
         {{-- Centered Translucent Framed Hero Box --}}
-        <div class="relative z-10 mx-4 my-16 w-full max-w-3xl border border-[#cb8670]/70 bg-[#0d0d0e]/70 px-7 py-12 text-center text-white backdrop-blur-[2px] sm:px-14 sm:py-16">
-            <div class="mx-auto mb-6 h-[2px] w-14 bg-[#cb8670]"></div>
+        <div class="relative z-10 mx-4 my-16 w-full max-w-3xl border border-palatin/70 bg-palatin-bg-elevated/70 px-7 py-12 text-center text-white backdrop-blur-[2px] sm:px-14 sm:py-16">
+            <div class="mx-auto mb-6 h-[2px] w-14 bg-palatin"></div>
 
             <h1 class="text-4xl font-light tracking-wide text-white sm:text-5xl lg:text-6xl">
                 Tempat Terbaik untuk Dikenang
@@ -96,12 +96,12 @@
 
             <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <a href="#kamar"
-                   class="inline-block bg-[#cb8670] px-8 py-3.5 text-sm font-medium tracking-wide text-white transition hover:bg-[#b5705a]">
+                   class="inline-block bg-palatin-button-light px-8 py-3.5 text-sm font-medium tracking-wide text-white transition hover:bg-palatin-button-dark">
                     Jelajahi Kamar
                 </a>
                 @guest
                     <a href="{{ route('register') }}"
-                       class="inline-block border border-white/40 bg-black/25 px-7 py-3.5 text-sm font-medium tracking-wide text-white transition hover:border-[#cb8670] hover:bg-[#cb8670]">
+                       class="inline-block border border-white/40 bg-black/25 px-7 py-3.5 text-sm font-medium tracking-wide text-white transition hover:border-palatin hover:bg-palatin-button-light">
                         Daftar &amp; Pesan
                     </a>
                 @endguest
@@ -112,9 +112,9 @@
     {{-- Floating Horizontal Booking Check Bar --}}
     <section id="cek-kamar" class="relative z-20 mx-auto -mt-12 max-w-5xl px-5 sm:px-8">
         <form id="availability-bar"
-              class="grid grid-cols-1 gap-4 border border-[#cb8670]/55 bg-[#111113] p-5 text-white shadow-[0_20px_50px_rgba(0,0,0,0.3)] sm:grid-cols-2 lg:grid-cols-4 lg:items-end sm:p-6">
+              class="grid grid-cols-1 gap-4 border border-palatin/55 bg-palatin-bg-dark p-5 text-white shadow-[0_20px_50px_rgba(0,0,0,0.3)] sm:grid-cols-2 lg:grid-cols-4 lg:items-end sm:p-6">
             <div>
-                <label for="check_in" class="block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#cb8670]">
+                <label for="check_in" class="block text-[11px] font-semibold uppercase tracking-[0.18em] text-palatin-text-dark">
                     Check-In
                 </label>
                 <input
@@ -122,12 +122,12 @@
                     type="date"
                     min="{{ $today }}"
                     value="{{ $today }}"
-                    class="mt-2 block w-full border border-white/15 bg-white/[0.05] px-3.5 py-2.5 text-sm text-white [color-scheme:dark] focus:border-[#cb8670] focus:outline-none"
+                    class="mt-2 block w-full border border-white/15 bg-white/[0.05] px-3.5 py-2.5 text-sm text-white [color-scheme:dark] focus:border-palatin focus:outline-none"
                 >
             </div>
 
             <div>
-                <label for="check_out" class="block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#cb8670]">
+                <label for="check_out" class="block text-[11px] font-semibold uppercase tracking-[0.18em] text-palatin-text-dark">
                     Check-Out
                 </label>
                 <input
@@ -135,17 +135,17 @@
                     type="date"
                     min="{{ $tomorrow }}"
                     value="{{ $tomorrow }}"
-                    class="mt-2 block w-full border border-white/15 bg-white/[0.05] px-3.5 py-2.5 text-sm text-white [color-scheme:dark] focus:border-[#cb8670] focus:outline-none"
+                    class="mt-2 block w-full border border-white/15 bg-white/[0.05] px-3.5 py-2.5 text-sm text-white [color-scheme:dark] focus:border-palatin focus:outline-none"
                 >
             </div>
 
             <div>
-                <label for="guests" class="block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#cb8670]">
+                <label for="guests" class="block text-[11px] font-semibold uppercase tracking-[0.18em] text-palatin-text-dark">
                     Jumlah Tamu
                 </label>
                 <select
                     id="guests"
-                    class="mt-2 block w-full border border-white/15 bg-[#1b1b1e] px-3.5 py-2.5 text-sm text-white focus:border-[#cb8670] focus:outline-none"
+                    class="mt-2 block w-full border border-white/15 bg-palatin-bg-dark px-3.5 py-2.5 text-sm text-white focus:border-palatin focus:outline-none"
                 >
                     <option value="1">1 Tamu</option>
                     <option value="2" selected>2 Tamu</option>
@@ -156,23 +156,23 @@
 
             <button
                 type="submit"
-                class="w-full bg-[#cb8670] px-6 py-2.5 h-[42px] text-sm font-medium tracking-wide text-white transition hover:bg-[#b5705a]"
+                class="w-full bg-palatin-button-light px-6 py-2.5 h-[42px] text-sm font-medium tracking-wide text-white transition hover:bg-palatin-button-dark"
             >
                 Cek Ketersediaan
             </button>
         </form>
-        <p id="availability-summary" class="hidden border-x border-b border-[#cb8670]/35 bg-[#18181b] px-6 py-2.5 text-xs text-neutral-300"></p>
+        <p id="availability-summary" class="hidden border-x border-b border-palatin/35 bg-palatin-bg-elevated px-6 py-2.5 text-xs text-neutral-300"></p>
     </section>
 
     {{-- About Section --}}
     <section id="tentang" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
         <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div class="lg:col-span-6">
-                <div class="mb-5 h-[2px] w-12 bg-[#cb8670]"></div>
-                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#b5705a]">
+                <div class="mb-5 h-[2px] w-12 bg-palatin"></div>
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-palatin-dark">
                     Tentang {{ config('app.name', 'Flips Hotel') }}
                 </p>
-                <h2 class="mt-3 text-3xl font-light leading-snug text-[#141416] sm:text-4xl">
+                <h2 class="mt-3 text-3xl font-light leading-snug text-palatin-text-dark sm:text-4xl">
                     Kenyamanan Minimalis dengan Sentuhan Hangat
                 </h2>
                 <p class="mt-5 text-sm leading-relaxed text-neutral-600 sm:text-[15px]">
@@ -181,22 +181,22 @@
 
                 <div class="mt-8 grid grid-cols-3 gap-4 border-y border-neutral-200 py-6">
                     <div>
-                        <p class="text-2xl font-light text-[#141416] sm:text-3xl">45+</p>
+                        <p class="text-2xl font-light text-palatin-text-dark sm:text-3xl">45+</p>
                         <p class="mt-1 text-xs text-neutral-500">Kamar &amp; Suite</p>
                     </div>
                     <div>
-                        <p class="text-2xl font-light text-[#141416] sm:text-3xl">24/7</p>
+                        <p class="text-2xl font-light text-palatin-text-dark sm:text-3xl">24/7</p>
                         <p class="mt-1 text-xs text-neutral-500">Layanan Kamar</p>
                     </div>
                     <div>
-                        <p class="text-2xl font-light text-[#141416] sm:text-3xl">4.9</p>
+                        <p class="text-2xl font-light text-palatin-text-dark sm:text-3xl">4.9</p>
                         <p class="mt-1 text-xs text-neutral-500">Rating Tamu</p>
                     </div>
                 </div>
 
                 <div class="mt-8">
                     <a href="#kamar"
-                       class="inline-block bg-[#cb8670] px-7 py-3 text-sm font-medium tracking-wide text-white transition hover:bg-[#b5705a]">
+                       class="inline-block bg-palatin-button-light px-7 py-3 text-sm font-medium tracking-wide text-white transition hover:bg-palatin-button-dark">
                         Lihat Tipe Kamar
                     </a>
                 </div>
@@ -204,7 +204,7 @@
 
             <div class="lg:col-span-6">
                 <div class="relative p-3 sm:p-4">
-                    <div class="pointer-events-none absolute inset-y-0 right-0 left-8 border border-[#cb8670]/60"></div>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 left-8 border border-palatin/60"></div>
                     <img
                         src="{{ asset('images/home/room-suite.jpg') }}"
                         alt="Interior Suite {{ config('app.name', 'Flips Hotel') }}"
@@ -219,11 +219,11 @@
     <section id="kamar" class="bg-white py-20 lg:py-24">
         <div class="mx-auto max-w-6xl px-5 sm:px-8">
             <div class="mx-auto max-w-2xl text-center">
-                <div class="mx-auto mb-5 h-[2px] w-12 bg-[#cb8670]"></div>
-                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#b5705a]">
+                <div class="mx-auto mb-5 h-[2px] w-12 bg-palatin"></div>
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-palatin-dark">
                     Akomodasi Pilihan
                 </p>
-                <h2 class="mt-3 text-3xl font-light text-[#141416] sm:text-4xl">
+                <h2 class="mt-3 text-3xl font-light text-palatin-text-dark sm:text-4xl">
                     Pilihan Kamar &amp; Suite
                 </h2>
                 <p class="mt-3 text-sm text-neutral-500 sm:text-[15px]">
@@ -237,7 +237,7 @@
                         data-room-card
                         data-capacity="{{ $room->capacity }}"
                         data-price="{{ $room->base_price }}"
-                        class="group flex flex-col border border-neutral-200 bg-[#faf8f5] transition duration-300 hover:border-[#cb8670] hover:shadow-lg"
+                        class="group flex flex-col border border-neutral-200 bg-palatin-bg-light transition duration-300 hover:border-palatin hover:shadow-lg"
                     >
                         <div class="relative aspect-[4/3] overflow-hidden bg-neutral-900">
                             <img
@@ -245,14 +245,14 @@
                                 alt="{{ $room->name }}"
                                 class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                             >
-                            <div class="absolute left-0 top-5 bg-[#cb8670] px-4 py-1.5 text-xs font-medium tracking-wide text-white">
+                            <div class="absolute left-0 top-5 bg-palatin px-4 py-1.5 text-xs font-medium tracking-wide text-white">
                                 Rp {{ number_format($room->base_price, 0, ',', '.') }} / malam
                             </div>
                         </div>
 
                         <div class="flex flex-1 flex-col p-6">
                             <div class="flex items-baseline justify-between gap-2">
-                                <h3 class="text-xl font-normal text-[#141416]">
+                                <h3 class="text-xl font-normal text-palatin-text-dark">
                                     {{ $room->name }}
                                 </h3>
                                 <span class="text-xs text-neutral-500">
@@ -274,11 +274,11 @@
                                 </div>
                             @endif
 
-                            <p data-stay-estimate class="mt-4 hidden border-l-2 border-[#cb8670] pl-2.5 text-xs font-medium text-[#141416]"></p>
+                            <p data-stay-estimate class="mt-4 hidden border-l-2 border-palatin pl-2.5 text-xs font-medium text-palatin-text-dark"></p>
 
                             <div class="mt-6 pt-4 border-t border-neutral-200/80">
                                 <a href="{{ auth()->check() && Route::has(auth()->user()->dashboardRouteName()) ? route(auth()->user()->dashboardRouteName()) : route('login') }}"
-                                   class="block w-full bg-[#141416] py-2.5 text-center text-sm font-medium tracking-wide text-white transition hover:bg-[#cb8670]">
+                                   class="block w-full bg-palatin-bg-elevated py-2.5 text-center text-sm font-medium tracking-wide text-white transition hover:bg-palatin-button-light">
                                     Pesan Kamar
                                 </a>
                             </div>
@@ -290,11 +290,11 @@
     </section>
 
     {{-- Facilities Dark Band --}}
-    <section id="fasilitas" class="border-y border-[#cb8670]/30 bg-[#141416] py-20 text-white lg:py-24">
+    <section id="fasilitas" class="border-y border-palatin/30 bg-palatin-bg-elevated py-20 text-white lg:py-24">
         <div class="mx-auto max-w-6xl px-5 sm:px-8">
             <div class="mx-auto max-w-2xl text-center">
-                <div class="mx-auto mb-5 h-[2px] w-12 bg-[#cb8670]"></div>
-                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#cb8670]">
+                <div class="mx-auto mb-5 h-[2px] w-12 bg-palatin"></div>
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-palatin">
                     Layanan &amp; Kenyamanan
                 </p>
                 <h2 class="mt-3 text-3xl font-light text-white sm:text-4xl">
@@ -305,8 +305,8 @@
             <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 @if ($facilities->isNotEmpty())
                     @foreach ($facilities->take(8) as $facility)
-                        <div class="border border-white/10 bg-white/[0.03] p-6 transition hover:border-[#cb8670]/60">
-                            <div class="mb-4 inline-flex h-10 w-10 items-center justify-center border border-[#cb8670]/50 text-[#cb8670]">
+                        <div class="border border-white/10 bg-white/[0.03] p-6 transition hover:border-palatin/60">
+                            <div class="mb-4 inline-flex h-10 w-10 items-center justify-center border border-palatin/50 text-palatin">
                                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                                 </svg>
@@ -319,8 +319,8 @@
                     @endforeach
                 @else
                     @foreach ($fallbackFacilities as $index => $item)
-                        <div class="border border-white/10 bg-white/[0.03] p-6 transition hover:border-[#cb8670]/60">
-                            <div class="mb-4 inline-flex h-10 w-10 items-center justify-center border border-[#cb8670]/50 text-[#cb8670]">
+                        <div class="border border-white/10 bg-white/[0.03] p-6 transition hover:border-palatin/60">
+                            <div class="mb-4 inline-flex h-10 w-10 items-center justify-center border border-palatin/50 text-palatin">
                                 @if ($index === 0)
                                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 17c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0M3 13c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0M7 9V5a2 2 0 1 1 4 0v4" />
@@ -351,10 +351,10 @@
     </section>
 
     {{-- Contact & Reservation CTA Strip --}}
-    <section id="kontak" class="bg-[#faf8f5] py-20">
+    <section id="kontak" class="bg-palatin-bg-light py-20">
         <div class="mx-auto max-w-4xl px-5 text-center sm:px-8">
-            <div class="mx-auto mb-5 h-[2px] w-12 bg-[#cb8670]"></div>
-            <h2 class="text-3xl font-light text-[#141416] sm:text-4xl">
+            <div class="mx-auto mb-5 h-[2px] w-12 bg-palatin"></div>
+            <h2 class="text-3xl font-light text-palatin-text-dark sm:text-4xl">
                 Siap Menginap di {{ config('app.name', 'Flips Hotel') }}?
             </h2>
             <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-neutral-600 sm:text-[15px]">
@@ -363,16 +363,16 @@
             <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
                 @guest
                     <a href="{{ route('register') }}"
-                       class="bg-[#cb8670] px-8 py-3.5 text-sm font-medium tracking-wide text-white transition hover:bg-[#b5705a]">
+                       class="bg-palatin-button-light px-8 py-3.5 text-sm font-medium tracking-wide text-white transition hover:bg-palatin-button-dark">
                         Daftar Akun Tamu
                     </a>
                     <a href="{{ route('login') }}"
-                       class="border border-[#141416]/25 bg-white px-8 py-3.5 text-sm font-medium tracking-wide text-[#141416] transition hover:border-[#cb8670] hover:text-[#b5705a]">
+                       class="border border-palatin-bg-elevated/25 bg-white px-8 py-3.5 text-sm font-medium tracking-wide text-palatin-text-dark transition hover:border-palatin hover:text-palatin-dark">
                         Masuk ke Akun
                     </a>
                 @else
                     <a href="#kamar"
-                       class="bg-[#cb8670] px-8 py-3.5 text-sm font-medium tracking-wide text-white transition hover:bg-[#b5705a]">
+                       class="bg-palatin-button-light px-8 py-3.5 text-sm font-medium tracking-wide text-white transition hover:bg-palatin-button-dark">
                         Pilih Kamar Sekarang
                     </a>
                 @endguest

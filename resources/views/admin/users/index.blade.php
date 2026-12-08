@@ -6,7 +6,7 @@
 @section('content')
     @php
         $roleMeta = [
-            'admin' => ['label' => 'Admin', 'class' => 'border-[#cb8670]/50 bg-[#cb8670]/15 text-[#9c5b46]'],
+            'admin' => ['label' => 'Admin', 'class' => 'border-palatin/50 bg-palatin/15 text-palatin-dark'],
             'receptionist' => ['label' => 'Resepsionis', 'class' => 'border-sky-300 bg-sky-50 text-sky-800'],
             'customer' => ['label' => 'Customer', 'class' => 'border-neutral-300 bg-neutral-100 text-neutral-700'],
         ];
@@ -14,12 +14,12 @@
 
     <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#b5705a]">Sistem &amp; Akses</p>
-            <h2 class="mt-1 text-2xl font-light text-[#141416]">Daftar Pengguna</h2>
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-palatin-dark">Sistem &amp; Akses</p>
+            <h2 class="mt-1 text-2xl font-light text-palatin-text-dark">Daftar Pengguna</h2>
         </div>
 
         <a href="{{ route('admin.users.create') }}"
-           class="inline-flex items-center justify-center gap-2 bg-[#cb8670] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#b5705a]">
+           class="inline-flex items-center justify-center gap-2 bg-palatin-button-light px-5 py-2.5 text-sm font-medium text-white transition hover:bg-palatin-button-dark">
             <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                 <path d="M10.75 4.75a.75.75 0 0 0-1.5 0v4.5h-4.5a.75.75 0 0 0 0 1.5h4.5v4.5a.75.75 0 0 0 1.5 0v-4.5h4.5a.75.75 0 0 0 0-1.5h-4.5v-4.5Z" />
             </svg>
@@ -35,11 +35,11 @@
                 name="search"
                 value="{{ request('search') }}"
                 placeholder="Cari nama, email, atau nomor telepon..."
-                class="w-full border border-neutral-300 bg-[#faf8f5] px-3.5 py-2 text-sm text-[#141416] placeholder:text-neutral-400 focus:border-[#cb8670] focus:bg-white focus:outline-none"
+                class="w-full border border-neutral-300 bg-palatin-bg-light px-3.5 py-2 text-sm text-palatin-text-dark placeholder:text-neutral-400 focus:border-palatin focus:bg-white focus:outline-none"
             >
         </div>
         <div class="sm:col-span-3">
-            <select name="role" class="w-full border border-neutral-300 bg-[#faf8f5] px-3.5 py-2 text-sm text-[#141416] focus:border-[#cb8670] focus:bg-white focus:outline-none">
+            <select name="role" class="w-full border border-neutral-300 bg-palatin-bg-light px-3.5 py-2 text-sm text-palatin-text-dark focus:border-palatin focus:bg-white focus:outline-none">
                 <option value="">Semua Role</option>
                 @foreach ($roleMeta as $key => $meta)
                     <option value="{{ $key }}" @selected(request('role') === $key)>{{ $meta['label'] }}</option>
@@ -47,11 +47,11 @@
             </select>
         </div>
         <div class="flex items-center gap-2 sm:col-span-3">
-            <button type="submit" class="flex-1 bg-[#141416] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#cb8670]">
+            <button type="submit" class="flex-1 bg-palatin-bg-elevated px-4 py-2 text-sm font-medium text-white transition hover:bg-palatin-button-light">
                 Filter
             </button>
             @if (request()->hasAny(['search', 'role']))
-                <a href="{{ route('admin.users.index') }}" class="border border-neutral-300 px-3.5 py-2 text-sm text-neutral-600 transition hover:text-[#141416]">
+                <a href="{{ route('admin.users.index') }}" class="border border-neutral-300 px-3.5 py-2 text-sm text-neutral-600 transition hover:text-palatin-text-dark">
                     Reset
                 </a>
             @endif
@@ -63,7 +63,7 @@
         @if ($users->isNotEmpty())
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-neutral-200 text-left text-sm">
-                    <thead class="bg-[#faf8f5] text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
+                    <thead class="bg-palatin-bg-light text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
                         <tr>
                             <th class="px-6 py-3.5">Nama</th>
                             <th class="px-6 py-3.5">Email</th>
@@ -79,11 +79,11 @@
                                 $meta = $roleMeta[$user->role] ?? ['label' => ucfirst($user->role), 'class' => 'border-neutral-300 bg-neutral-100 text-neutral-700'];
                                 $isSelf = $user->id === auth()->id();
                             @endphp
-                            <tr class="hover:bg-[#faf8f5]/70">
-                                <td class="px-6 py-4 font-medium text-[#141416]">
+                            <tr class="hover:bg-palatin-bg-light/70">
+                                <td class="px-6 py-4 font-medium text-palatin-text-dark">
                                     <span>{{ $user->name }}</span>
                                     @if ($isSelf)
-                                        <span class="ml-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#b5705a]">(Anda)</span>
+                                        <span class="ml-1.5 text-[10px] font-semibold uppercase tracking-wider text-palatin-dark">(Anda)</span>
                                     @endif
                                 </td>
                                 <td class="px-6 py-4 text-neutral-600">{{ $user->email }}</td>
@@ -99,7 +99,7 @@
                                 <td class="whitespace-nowrap px-6 py-4 text-right">
                                     <div class="inline-flex items-center gap-2">
                                         <a href="{{ route('admin.users.edit', $user) }}"
-                                           class="border border-neutral-300 px-3 py-1.5 text-xs font-medium text-[#141416] transition hover:border-[#cb8670] hover:text-[#b5705a]">
+                                           class="border border-neutral-300 px-3 py-1.5 text-xs font-medium text-palatin-text-dark transition hover:border-palatin hover:text-palatin-dark">
                                             Edit
                                         </a>
                                         @unless ($isSelf)

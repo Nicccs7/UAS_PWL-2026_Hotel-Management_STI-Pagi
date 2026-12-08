@@ -7,24 +7,9 @@
 
     <title>@yield('title', 'Portal Tamu') &mdash; {{ config('app.name', 'Flips Hotel') }}</title>
 
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:300,400,500,600,700" rel="stylesheet" />
-
-    @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @else
-        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-        <style type="text/tailwindcss">
-            @theme {
-                --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-                --color-palatin: #cb8670;
-                --color-palatin-dark: #b5705a;
-                --color-palatin-ink: #0f0f10;
-            }
-        </style>
-    @endif
+    @include('layouts.partials.styles')
 </head>
-<body class="min-h-screen bg-[#faf8f5] font-sans text-[#141416] antialiased selection:bg-[#cb8670]/25 selection:text-[#141416]">
+<body class="min-h-screen bg-palatin-bg-light font-sans text-palatin-text-dark antialiased selection:bg-palatin/25 selection:text-palatin-text-dark">
     @php
         $navGroups = [
             [
@@ -70,11 +55,11 @@
 
         {{-- Left Dark Onyx Sidebar --}}
         <aside id="customer-sidebar"
-               class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col border-r border-[#cb8670]/30 bg-[#0c0c0d] text-white transition-transform duration-200 lg:static lg:translate-x-0">
+               class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col border-r border-palatin/30 bg-palatin-bg-dark text-white transition-transform duration-200 lg:static lg:translate-x-0">
             {{-- Brand --}}
             <div class="flex h-20 items-center justify-between border-b border-white/10 px-6">
                 <a href="{{ route('customer.dashboard') }}" class="inline-flex items-center gap-3 focus:outline-none">
-                    <svg class="h-7 w-9 shrink-0 text-[#cb8670]" viewBox="0 0 44 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <svg class="h-7 w-9 shrink-0 text-palatin" viewBox="0 0 44 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                         <rect x="7" y="7" width="16" height="16" transform="rotate(45 15 15)" />
                         <rect x="17" y="7" width="16" height="16" transform="rotate(45 25 15)" />
                     </svg>
@@ -82,7 +67,7 @@
                         <span class="block text-base font-light tracking-wide text-white leading-tight">
                             {{ config('app.name', 'Flips Hotel') }}
                         </span>
-                        <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#cb8670]">
+                        <span class="block text-[10px] font-semibold uppercase tracking-[0.2em] text-palatin">
                             Portal Tamu
                         </span>
                     </div>
@@ -112,7 +97,7 @@
                                 <li>
                                     @if ($routeExists)
                                         <a href="{{ route($item['route']) }}"
-                                           class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium transition {{ $isActive ? 'bg-[#cb8670] text-white' : 'text-neutral-300 hover:bg-white/[0.06] hover:text-white' }}">
+                                           class="flex items-center gap-3 px-3 py-2.5 text-sm font-medium transition {{ $isActive ? 'bg-palatin text-white' : 'text-neutral-300 hover:bg-white/[0.06] hover:text-white' }}">
                                             <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="{{ $item['icon'] }}" />
                                             </svg>
@@ -167,13 +152,13 @@
             <header class="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-neutral-200 bg-white px-5 sm:px-8">
                 <div class="flex items-center gap-4">
                     <button id="sidebar-open" type="button" aria-label="Buka menu navigasi"
-                            class="border border-neutral-200 p-2 text-neutral-700 hover:border-[#cb8670] hover:text-[#141416] lg:hidden">
+                            class="border border-neutral-200 p-2 text-neutral-700 hover:border-palatin hover:text-palatin-text-dark lg:hidden">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
                         </svg>
                     </button>
                     <div>
-                        <h1 class="text-lg font-medium text-[#141416] sm:text-xl">
+                        <h1 class="text-lg font-medium text-palatin-text-dark sm:text-xl">
                             @yield('page_title', 'Dashboard Tamu')
                         </h1>
                         <p class="text-xs text-neutral-500">
@@ -184,10 +169,10 @@
 
                 <div class="flex items-center gap-3">
                     <div class="hidden sm:block text-right">
-                        <p class="text-sm font-medium text-[#141416]">{{ auth()->user()->name }}</p>
+                        <p class="text-sm font-medium text-palatin-text-dark">{{ auth()->user()->name }}</p>
                         <p class="text-[11px] text-neutral-500">{{ auth()->user()->email }}</p>
                     </div>
-                    <span class="border border-[#cb8670]/40 bg-[#cb8670]/15 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#9c5b46]">
+                    <span class="border border-palatin/40 bg-palatin/15 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-palatin-dark">
                         Tamu
                     </span>
                 </div>
