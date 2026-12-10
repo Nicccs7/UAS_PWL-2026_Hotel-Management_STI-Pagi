@@ -73,8 +73,9 @@
         $tomorrow = now()->addDay()->toDateString();
     @endphp
 
+<div id="hero-scroll-wrapper" class="relative overflow-x-clip">
     {{-- Full-Screen Hero Section (The Palatin Signature) --}}
-    <section class="relative flex min-h-[82vh] items-center justify-center overflow-hidden bg-palatin-bg-elevated">
+    <section class="sticky top-0 z-0 flex h-[85vh] min-h-[540px] w-full items-center justify-center overflow-hidden bg-palatin-bg-elevated">
         <img
             src="{{ asset('images/home/hero-resort.jpg') }}"
             alt="{{ config('app.name', 'Flips Hotel') }} Pool Deck"
@@ -145,7 +146,7 @@
                 </label>
                 <select
                     id="guests"
-                    class="mt-2 block w-full border border-white/15 bg-palatin-bg-dark px-3.5 py-2.5 text-sm text-white focus:border-palatin focus:outline-none"
+                    class="mt-2 block w-full border border-white/15 bg-palatin-bg-dark px-3.5 py-2.5 text-sm text-white [color-scheme:dark] focus:border-palatin focus:outline-none"
                 >
                     <option value="1">1 Tamu</option>
                     <option value="2" selected>2 Tamu</option>
@@ -156,7 +157,7 @@
 
             <button
                 type="submit"
-                class="w-full bg-palatin-button-light px-6 py-2.5 h-[42px] text-sm font-medium tracking-wide text-white transition hover:bg-palatin-button-dark"
+                class="h-[42px] w-full bg-palatin-button-light px-6 text-sm font-medium tracking-wide text-white transition hover:bg-palatin-button-dark"
             >
                 Cek Ketersediaan
             </button>
@@ -165,7 +166,8 @@
     </section>
 
     {{-- About Section --}}
-    <section id="tentang" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
+    <section id="tentang" class="relative z-10 bg-palatin-bg-light">
+        <div class="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
         <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div class="lg:col-span-6">
                 <div class="mb-5 h-[2px] w-12 bg-palatin"></div>
@@ -213,10 +215,11 @@
                 </div>
             </div>
         </div>
+        </div>
     </section>
 
     {{-- Rooms Section --}}
-    <section id="kamar" class="bg-white py-20 lg:py-24">
+    <section id="kamar" class="relative z-10 bg-white py-20 lg:py-24">
         <div class="mx-auto max-w-6xl px-5 sm:px-8">
             <div class="mx-auto max-w-2xl text-center">
                 <div class="mx-auto mb-5 h-[2px] w-12 bg-palatin"></div>
@@ -290,7 +293,7 @@
     </section>
 
     {{-- Facilities Dark Band --}}
-    <section id="fasilitas" class="border-y border-palatin/30 bg-palatin-bg-elevated py-20 text-white lg:py-24">
+    <section id="fasilitas" class="relative z-10 border-y border-palatin/30 bg-palatin-bg-elevated py-20 text-white lg:py-24">
         <div class="mx-auto max-w-6xl px-5 sm:px-8">
             <div class="mx-auto max-w-2xl text-center">
                 <div class="mx-auto mb-5 h-[2px] w-12 bg-palatin"></div>
@@ -351,7 +354,7 @@
     </section>
 
     {{-- Contact & Reservation CTA Strip --}}
-    <section id="kontak" class="bg-palatin-bg-light py-20">
+    <section id="kontak" class="relative z-10 bg-palatin-bg-light py-20">
         <div class="mx-auto max-w-4xl px-5 text-center sm:px-8">
             <div class="mx-auto mb-5 h-[2px] w-12 bg-palatin"></div>
             <h2 class="text-3xl font-light text-palatin-text-dark sm:text-4xl">
@@ -379,8 +382,45 @@
             </div>
         </div>
     </section>
-@endsection
 
+    {{-- Lokasi --}}
+    <section id="lokasi" class="relative z-10 border-t border-palatin/30 bg-palatin-bg-dark py-20 text-white lg:py-24">
+        <div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:items-center">
+            {{-- Kolom Kiri: Info Lokasi --}}
+            <div class="lg:col-span-5">
+                <div class="mb-5 h-[2px] w-12 bg-palatin"></div>
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-palatin">
+                    Lokasi Kami
+                </p>
+                <h2 class="mt-3 text-3xl font-light tracking-wide text-white sm:text-4xl">
+                    Menuju {{ config('app.name', 'Flips Hotel') }}
+                </h2>
+
+                <div class="mt-6 space-y-2 text-sm leading-relaxed text-neutral-300">
+                    <p class="font-medium text-white">{{ config('app.name', 'Flips Hotel') }}</p>
+                    <p>Parit Tokaya, Kec. Pontianak Sel., Kota Pontianak, Kalimantan Barat 78115</p>
+                    <p>Tel: <a href="tel:+6285281817855" class="underline transition hover:text-white">0852-8181-7855</a></p>
+                </div>
+            </div>
+
+            {{-- Kolom Kanan: Peta --}}
+            <div class="lg:col-span-7">
+                <div class="h-[380px] w-full overflow-hidden border border-palatin/40 bg-neutral-800 sm:h-[440px]">
+                    <iframe
+                        src="https://www.google.com/maps?q=Parit+Tokaya,+Pontianak+Selatan,+Kota+Pontianak&output=embed"
+                        title="Peta lokasi {{ config('app.name', 'Flips Hotel') }}"
+                        class="h-full w-full border-0"
+                        allowfullscreen
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+    </div>{{-- /#hero-scroll-wrapper --}}
+@endsection
+    
 @push('scripts')
 <script>
     document.addEventListener('DOMContentLoaded', () => {
