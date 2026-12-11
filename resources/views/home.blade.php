@@ -75,7 +75,7 @@
 
 <div id="hero-scroll-wrapper" class="relative overflow-x-clip">
     {{-- Full-Screen Hero Section (The Palatin Signature) --}}
-    <section class="sticky top-0 z-0 flex h-[85vh] min-h-[540px] w-full items-center justify-center overflow-hidden bg-palatin-bg-elevated">
+    <section class="sticky top-0 z-0 flex h-dvh min-h-[540px] w-full items-center justify-center overflow-hidden bg-palatin-bg-elevated">
         <img
             src="{{ asset('images/home/hero-resort.jpg') }}"
             alt="{{ config('app.name', 'Flips Hotel') }} Pool Deck"
@@ -84,7 +84,7 @@
         <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/45 to-black/65"></div>
 
         {{-- Centered Translucent Framed Hero Box --}}
-        <div class="relative z-10 mx-4 my-16 w-full max-w-3xl border border-palatin/70 bg-palatin-bg-elevated/70 px-7 py-12 text-center text-white backdrop-blur-[2px] sm:px-14 sm:py-16">
+        <div id="hero-box" class="relative z-10 mx-4 my-16 w-full max-w-3xl origin-center will-change-transform border border-palatin/70 bg-palatin-bg-elevated/70 px-7 py-12 text-center text-white backdrop-blur-[2px] sm:px-14 sm:py-16">
             <div class="mx-auto mb-6 h-[2px] w-14 bg-palatin"></div>
 
             <h1 class="text-4xl font-light tracking-wide text-white sm:text-5xl lg:text-6xl">
@@ -406,14 +406,7 @@
             {{-- Kolom Kanan: Peta --}}
             <div class="lg:col-span-7">
                 <div class="h-[380px] w-full overflow-hidden border border-palatin/40 bg-neutral-800 sm:h-[440px]">
-                    <iframe
-                        src="https://www.google.com/maps?q=Parit+Tokaya,+Pontianak+Selatan,+Kota+Pontianak&output=embed"
-                        title="Peta lokasi {{ config('app.name', 'Flips Hotel') }}"
-                        class="h-full w-full border-0"
-                        allowfullscreen
-                        loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade">
-                    </iframe>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.8157341660626!2d109.31717297447649!3d-0.06523643550940902!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e1d5990c1ed4e5f%3A0x895c21a5be3c6939!2sInstitut%20Teknologi%20%26%20Bisnis%20Sabda%20Setia!5e0!3m2!1sid!2sid!4v1797000544226!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
                 </div>
             </div>
         </div>
@@ -484,6 +477,35 @@
 
             document.getElementById('kamar')?.scrollIntoView({ behavior: 'smooth' });
         });
+    });
+
+
+    // Efek hero box mengecil perlahan saat halaman di-scroll
+    document.addEventListener('DOMContentLoaded', () => {
+        const box = document.getElementById('hero-box');
+        if (!box) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const MIN_SCALE = 0.8;   // ukuran terkecil (0.8 = 80%)
+        const DISTANCE = 0.6;    // efek selesai setelah scroll 60% tinggi hero
+        let ticking = false;
+
+        const update = () => {
+            const distance = box.parentElement.offsetHeight * DISTANCE;
+            const progress = Math.min(Math.max(window.scrollY / distance, 0), 1);
+            box.style.transform = `scale(${1 - progress * (1 - MIN_SCALE)})`;
+            ticking = false;
+        };
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(update);
+                ticking = true;
+            }
+        }, { passive: true });
+
+        window.addEventListener('resize', update);
+        update();
     });
 </script>
 @endpush
