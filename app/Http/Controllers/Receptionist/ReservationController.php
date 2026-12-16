@@ -15,6 +15,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class ReservationController extends Controller
@@ -89,24 +90,9 @@ class ReservationController extends Controller
             'initial_payment_method' => ['nullable', Rule::in([Payment::METHOD_CASH, Payment::METHOD_QRIS, Payment::METHOD_BANK_TRANSFER])],
         ]);
 
-        $roomType = RoomType::query()->findOrFail($validated['room_type_id']);
         $checkIn = Carbon::parse($validated['check_in_date']);
         $checkOut = Carbon::parse($validated['check_out_date']);
         $totalNights = max(1, (int) $checkIn->diffInDays($checkOut));
-
-        if ((int) $validated['total_guests'] > $roomType->capacity) {
-            return back()
-                ->withInput()
-                ->withErrors(['total_guests' => "Kapasitas maksimal untuk {$roomType->name} adalah {$roomType->capacity} tamu."]);
-        }
-
-        if ($roomType->availableRoomsCount($checkIn, $checkOut) <= 0) {
-            return back()
-                ->withInput()
-                ->withErrors(['room_type_id' => "Tidak ada kamar {$roomType->name} yang tersedia pada tanggal tersebut."]);
-        }
-
-        $roomSubtotal = round((float) $roomType->base_price * $totalNights, 2);
 
         // Prepare add-on services
         $selectedAddons = [];
@@ -139,53 +125,77 @@ class ReservationController extends Controller
             }
         }
 
-        // Validate optional voucher
-        $voucher = null;
-        $discountAmount = 0.0;
-        if (! empty($validated['voucher_code'])) {
-            $code = strtoupper(trim($validated['voucher_code']));
-            $voucher = Voucher::query()->where('code', $code)->first();
-
-            if (! $voucher) {
-                return back()
-                    ->withInput()
-                    ->withErrors(['voucher_code' => 'Kode voucher tidak ditemukan.']);
-            }
-
-            $voucherError = $voucher->validationError($roomSubtotal + $serviceSubtotal);
-            if ($voucherError !== null) {
-                return back()
-                    ->withInput()
-                    ->withErrors(['voucher_code' => $voucherError]);
-            }
-
-            $discountAmount = $voucher->calculateDiscount($roomSubtotal + $serviceSubtotal);
-        }
-
-        $grandTotal = max(0.0, round($roomSubtotal + $serviceSubtotal - $discountAmount, 2));
         $initialPayment = round((float) ($validated['initial_payment_amount'] ?? 0), 2);
-
-        if ($initialPayment > $grandTotal && $grandTotal > 0) {
-            return back()
-                ->withInput()
-                ->withErrors(['initial_payment_amount' => 'Nominal pembayaran awal melebihi total tagihan (Rp '.number_format($grandTotal, 0, ',', '.').').']);
-        }
 
         $reservation = DB::transaction(function () use (
             $request,
             $validated,
-            $roomType,
             $checkIn,
             $checkOut,
             $totalNights,
-            $roomSubtotal,
             $serviceSubtotal,
-            $voucher,
-            $discountAmount,
-            $grandTotal,
             $selectedAddons,
             $initialPayment,
         ): Reservation {
+            $roomType = RoomType::query()
+                ->where('is_active', true)
+                ->lockForUpdate()
+                ->find($validated['room_type_id']);
+
+            if (! $roomType) {
+                throw ValidationException::withMessages([
+                    'room_type_id' => 'Tipe kamar yang dipilih sedang tidak aktif atau tidak ditemukan.',
+                ]);
+            }
+
+            if ((int) $validated['total_guests'] > $roomType->capacity) {
+                throw ValidationException::withMessages([
+                    'total_guests' => "Kapasitas maksimal untuk {$roomType->name} adalah {$roomType->capacity} tamu.",
+                ]);
+            }
+
+            if ($roomType->availableRoomsCount($checkIn, $checkOut) <= 0) {
+                throw ValidationException::withMessages([
+                    'room_type_id' => "Tidak ada kamar {$roomType->name} yang tersedia pada tanggal tersebut.",
+                ]);
+            }
+
+            $roomSubtotal = round((float) $roomType->base_price * $totalNights, 2);
+
+            // Validate optional voucher under lock
+            $voucher = null;
+            $discountAmount = 0.0;
+            if (! empty($validated['voucher_code'])) {
+                $code = strtoupper(trim($validated['voucher_code']));
+                $voucher = Voucher::query()
+                    ->where('code', $code)
+                    ->lockForUpdate()
+                    ->first();
+
+                if (! $voucher) {
+                    throw ValidationException::withMessages([
+                        'voucher_code' => 'Kode voucher tidak ditemukan.',
+                    ]);
+                }
+
+                $voucherError = $voucher->validationError($roomSubtotal + $serviceSubtotal);
+                if ($voucherError !== null) {
+                    throw ValidationException::withMessages([
+                        'voucher_code' => $voucherError,
+                    ]);
+                }
+
+                $discountAmount = $voucher->calculateDiscount($roomSubtotal + $serviceSubtotal);
+            }
+
+            $grandTotal = max(0.0, round($roomSubtotal + $serviceSubtotal - $discountAmount, 2));
+
+            if ($initialPayment > $grandTotal && $grandTotal > 0) {
+                throw ValidationException::withMessages([
+                    'initial_payment_amount' => 'Nominal pembayaran awal melebihi total tagihan (Rp '.number_format($grandTotal, 0, ',', '.').').',
+                ]);
+            }
+
             $reservation = Reservation::create([
                 'booking_code' => Reservation::generateBookingCode(),
                 'room_type_id' => $roomType->id,
@@ -295,23 +305,39 @@ class ReservationController extends Controller
             'customer_id_number' => ['nullable', 'string', 'max:50'],
         ]);
 
-        $assignableIds = $reservation->assignableRooms()->pluck('id')->all();
-        if (! in_array((int) $validated['room_id'], $assignableIds, true)) {
-            return back()
-                ->withInput()
-                ->withErrors(['room_id' => 'Unit kamar yang dipilih sudah tidak tersedia. Silakan pilih kamar lain.']);
-        }
-
         DB::transaction(function () use ($reservation, $validated): void {
-            $room = Room::query()->lockForUpdate()->findOrFail($validated['room_id']);
+            $lockedReservation = Reservation::query()->lockForUpdate()->findOrFail($reservation->id);
 
-            $reservation->room_id = $room->id;
-            if (! empty($validated['customer_id_number'])) {
-                $reservation->customer_id_number = $validated['customer_id_number'];
+            if (! in_array($lockedReservation->status, [
+                Reservation::STATUS_PENDING,
+                Reservation::STATUS_WAITING_VERIFICATION,
+                Reservation::STATUS_CONFIRMED,
+            ], true)) {
+                throw ValidationException::withMessages([
+                    'room_id' => 'Status reservasi ini sudah berubah dan tidak dapat di-check-in.',
+                ]);
             }
-            $reservation->status = Reservation::STATUS_CHECKED_IN;
-            $reservation->actual_check_in_at = now();
-            $reservation->save();
+
+            $room = Room::query()->lockForUpdate()->findOrFail($validated['room_id']);
+            $assignableIds = $lockedReservation->assignableRooms()->pluck('id')->all();
+
+            if (
+                $room->status !== Room::STATUS_AVAILABLE
+                || (int) $room->room_type_id !== (int) $lockedReservation->room_type_id
+                || ! in_array((int) $room->id, $assignableIds, true)
+            ) {
+                throw ValidationException::withMessages([
+                    'room_id' => 'Unit kamar yang dipilih sudah tidak tersedia. Silakan pilih kamar lain.',
+                ]);
+            }
+
+            $lockedReservation->room_id = $room->id;
+            if (! empty($validated['customer_id_number'])) {
+                $lockedReservation->customer_id_number = $validated['customer_id_number'];
+            }
+            $lockedReservation->status = Reservation::STATUS_CHECKED_IN;
+            $lockedReservation->actual_check_in_at = now();
+            $lockedReservation->save();
 
             $room->status = Room::STATUS_OCCUPIED;
             $room->save();
@@ -363,6 +389,17 @@ class ReservationController extends Controller
         DB::transaction(function () use ($reservation): void {
             $reservation->status = Reservation::STATUS_CANCELLED;
             $reservation->save();
+
+            $reservation->serviceOrders()
+                ->where('status', ServiceOrder::STATUS_PENDING)
+                ->update(['status' => ServiceOrder::STATUS_CANCELLED]);
+
+            $reservation->payments()
+                ->where('status', Payment::STATUS_PENDING)
+                ->update([
+                    'status' => Payment::STATUS_REJECTED,
+                    'notes' => 'Dibatalkan bersamaan dengan pembatalan reservasi oleh resepsionis.',
+                ]);
 
             if ($reservation->voucher_id && $reservation->voucher && $reservation->voucher->used_count > 0) {
                 $reservation->voucher->decrement('used_count');

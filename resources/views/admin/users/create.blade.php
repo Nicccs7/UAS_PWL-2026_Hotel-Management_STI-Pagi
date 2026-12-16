@@ -6,16 +6,16 @@
 @section('content')
     <div class="mb-6 flex items-center justify-between">
         <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#b5705a]">Sistem &amp; Akses</p>
-            <h2 class="mt-1 text-2xl font-light text-[#141416]">Tambah Pengguna Baru</h2>
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-palatin-dark">Sistem &amp; Akses</p>
+            <h2 class="mt-1 text-2xl font-light text-palatin-text-dark">Tambah Pengguna Baru</h2>
         </div>
         <a href="{{ route('admin.users.index') }}"
-           class="border border-neutral-300 bg-white px-4 py-2 text-sm text-neutral-700 transition hover:border-[#cb8670] hover:text-[#141416]">
+           class="border border-neutral-300 bg-white px-4 py-2 text-sm text-neutral-700 transition hover:border-palatin hover:text-palatin-text-dark">
             &larr; Kembali
         </a>
     </div>
 
-    <div class="max-w-2xl border border-neutral-200 border-t-2 border-t-[#cb8670] bg-white p-6 sm:p-8">
+    <div class="max-w-2xl border border-neutral-200 border-t-2 border-t-palatin bg-white p-6 sm:p-8">
         <form method="POST" action="{{ route('admin.users.store') }}" class="space-y-5">
             @csrf
 
@@ -32,7 +32,7 @@
                     maxlength="255"
                     autofocus
                     placeholder="Contoh: Rina Kusuma"
-                    class="mt-2 block w-full border bg-[#faf8f5] px-3.5 py-2.5 text-sm text-[#141416] focus:bg-white focus:outline-none {{ $errors->has('name') ? 'border-rose-400' : 'border-neutral-300 focus:border-[#cb8670]' }}"
+                    class="mt-2 block w-full border bg-palatin-bg-light px-3.5 py-2.5 text-sm text-palatin-text-dark focus:bg-white focus:outline-none {{ $errors->has('name') ? 'border-rose-400' : 'border-neutral-300 focus:border-palatin' }}"
                 >
                 @error('name')
                     <p class="mt-1.5 text-xs text-rose-600">{{ $message }}</p>
@@ -52,7 +52,7 @@
                         required
                         maxlength="255"
                         placeholder="nama@flipshotel.com"
-                        class="mt-2 block w-full border bg-[#faf8f5] px-3.5 py-2.5 text-sm text-[#141416] focus:bg-white focus:outline-none {{ $errors->has('email') ? 'border-rose-400' : 'border-neutral-300 focus:border-[#cb8670]' }}"
+                        class="mt-2 block w-full border bg-palatin-bg-light px-3.5 py-2.5 text-sm text-palatin-text-dark focus:bg-white focus:outline-none {{ $errors->has('email') ? 'border-rose-400' : 'border-neutral-300 focus:border-palatin' }}"
                     >
                     @error('email')
                         <p class="mt-1.5 text-xs text-rose-600">{{ $message }}</p>
@@ -70,7 +70,7 @@
                         value="{{ old('phone') }}"
                         maxlength="30"
                         placeholder="081234567890"
-                        class="mt-2 block w-full border bg-[#faf8f5] px-3.5 py-2.5 text-sm text-[#141416] focus:bg-white focus:outline-none {{ $errors->has('phone') ? 'border-rose-400' : 'border-neutral-300 focus:border-[#cb8670]' }}"
+                        class="mt-2 block w-full border bg-palatin-bg-light px-3.5 py-2.5 text-sm text-palatin-text-dark focus:bg-white focus:outline-none {{ $errors->has('phone') ? 'border-rose-400' : 'border-neutral-300 focus:border-palatin' }}"
                     >
                     @error('phone')
                         <p class="mt-1.5 text-xs text-rose-600">{{ $message }}</p>
@@ -86,7 +86,7 @@
                     id="role"
                     name="role"
                     required
-                    class="mt-2 block w-full border bg-[#faf8f5] px-3.5 py-2.5 text-sm text-[#141416] focus:bg-white focus:outline-none {{ $errors->has('role') ? 'border-rose-400' : 'border-neutral-300 focus:border-[#cb8670]' }}"
+                    class="mt-2 block w-full border bg-palatin-bg-light px-3.5 py-2.5 text-sm text-palatin-text-dark focus:bg-white focus:outline-none {{ $errors->has('role') ? 'border-rose-400' : 'border-neutral-300 focus:border-palatin' }}"
                 >
                     <option value="admin" @selected(old('role') === 'admin')>Admin</option>
                     <option value="receptionist" @selected(old('role', 'receptionist') === 'receptionist')>Resepsionis</option>
@@ -109,7 +109,7 @@
                         required
                         minlength="8"
                         placeholder="Minimal 8 karakter"
-                        class="mt-2 block w-full border bg-[#faf8f5] px-3.5 py-2.5 text-sm text-[#141416] focus:bg-white focus:outline-none {{ $errors->has('password') ? 'border-rose-400' : 'border-neutral-300 focus:border-[#cb8670]' }}"
+                        class="mt-2 block w-full border bg-palatin-bg-light px-3.5 py-2.5 text-sm text-palatin-text-dark focus:bg-white focus:outline-none {{ $errors->has('password') ? 'border-rose-400' : 'border-neutral-300 focus:border-palatin' }}"
                     >
                     @error('password')
                         <p class="mt-1.5 text-xs text-rose-600">{{ $message }}</p>
@@ -127,16 +127,16 @@
                         required
                         minlength="8"
                         placeholder="Ulangi kata sandi"
-                        class="mt-2 block w-full border border-neutral-300 bg-[#faf8f5] px-3.5 py-2.5 text-sm text-[#141416] focus:border-[#cb8670] focus:bg-white focus:outline-none"
+                        class="mt-2 block w-full border border-neutral-300 bg-palatin-bg-light px-3.5 py-2.5 text-sm text-palatin-text-dark focus:border-palatin focus:bg-white focus:outline-none"
                     >
                 </div>
             </div>
 
             <div class="flex items-center gap-3 border-t border-neutral-100 pt-5">
-                <button type="submit" class="bg-[#cb8670] px-6 py-2.5 text-sm font-medium text-white transition hover:bg-[#b5705a]">
+                <button type="submit" class="bg-palatin-button-light px-6 py-2.5 text-sm font-medium text-white transition hover:bg-palatin-button-dark">
                     Simpan Pengguna
                 </button>
-                <a href="{{ route('admin.users.index') }}" class="border border-neutral-300 px-5 py-2.5 text-sm text-neutral-600 transition hover:text-[#141416]">
+                <a href="{{ route('admin.users.index') }}" class="border border-neutral-300 px-5 py-2.5 text-sm text-neutral-600 transition hover:text-palatin-text-dark">
                     Batal
                 </a>
             </div>

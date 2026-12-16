@@ -198,6 +198,7 @@ class Reservation extends Model
             ->sum('amount');
 
         $paymentStatus = match (true) {
+            $grandTotal <= 0.0 => self::PAYMENT_PAID,
             $verifiedPaid <= 0.0 => self::PAYMENT_UNPAID,
             $verifiedPaid + 0.01 >= $grandTotal => self::PAYMENT_PAID,
             default => self::PAYMENT_PARTIAL,
@@ -208,7 +209,7 @@ class Reservation extends Model
         $this->payment_status = $paymentStatus;
 
         if (
-            $verifiedPaid > 0.0
+            ($verifiedPaid > 0.0 || $grandTotal <= 0.0)
             && in_array($this->status, [self::STATUS_PENDING, self::STATUS_WAITING_VERIFICATION], true)
         ) {
             $this->status = self::STATUS_CONFIRMED;

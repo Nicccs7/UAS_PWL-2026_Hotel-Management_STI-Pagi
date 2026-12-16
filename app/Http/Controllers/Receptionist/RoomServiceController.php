@@ -96,6 +96,15 @@ class RoomServiceController extends Controller
 
     public function updateStatus(Request $request, ServiceOrder $serviceOrder): RedirectResponse
     {
+        $serviceOrder->load('reservation');
+
+        if (
+            $serviceOrder->reservation
+            && in_array($serviceOrder->reservation->status, [Reservation::STATUS_CHECKED_OUT, Reservation::STATUS_CANCELLED], true)
+        ) {
+            return back()->with('error', 'Status pesanan tidak dapat diubah karena reservasi sudah selesai (Check-Out) atau dibatalkan.');
+        }
+
         $validated = $request->validate([
             'status' => ['required', Rule::in(ServiceOrder::STATUSES)],
         ]);

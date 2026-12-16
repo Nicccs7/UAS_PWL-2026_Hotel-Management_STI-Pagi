@@ -9,7 +9,30 @@
     --font-sans: 'Plus Jakarta Sans', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 
-    --color-palatin: #cb8670;
-    --color-palatin-dark: #b5705a;
-    --color-palatin-ink: #0f0f10;
+    /* WARNA AKSEN / BRAND UTAMA */
+    --color-palatin: #c39a7a;
+    --color-palatin-dark: #885e43;
+    --color-palatin-bg-dark2: #0f0f10;
+    --color-palatin-ink: #dbd0c5;
+
+    /* WARNA BACKGROUND / SURFACE  */
+    --color-palatin-bg-light: #dbd0c5;
+    --color-palatin-bg-dark: #885e43;
+    --color-palatin-bg-elevated: #0f0f10;
+
+    /* WARNA TEKS  */
+    --color-palatin-text-dark: #0f0f10;
+    --color-palatin-text-light: #dbd0c5;
+
+    /* WARNA BUTTON */
+    --color-palatin-button-light: #c39a7a;
+    --color-palatin-button-dark: #885e43;
+}
+
+.palatin-backdrop {
+    background-color: var(--color-palatin-bg-elevated);
+    background-image:
+        radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--color-palatin) 18%, transparent), transparent 45%),
+        radial-gradient(circle at 80% 80%, color-mix(in srgb, var(--color-palatin) 14%, transparent), transparent 50%),
+        linear-gradient(160deg, var(--color-palatin-bg-elevated) 0%, var(--color-palatin-bg-dark) 55%, var(--color-palatin-bg-elevated) 100%);
 }

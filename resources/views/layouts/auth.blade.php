@@ -7,40 +7,15 @@
 
     <title>@yield('title', 'Autentikasi') &mdash; {{ config('app.name', 'Flips Hotel') }}</title>
 
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:300,400,500,600,700" rel="stylesheet" />
-
-    @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @else
-        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-        <style type="text/tailwindcss">
-            @theme {
-                --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-                --color-palatin: #cb8670;
-                --color-palatin-dark: #b5705a;
-                --color-palatin-ink: #0f0f10;
-            }
-        </style>
-    @endif
-
-    <style>
-        .palatin-backdrop {
-            background-color: #141416;
-            background-image:
-                radial-gradient(circle at 20% 20%, rgba(203, 134, 112, 0.18), transparent 45%),
-                radial-gradient(circle at 80% 80%, rgba(203, 134, 112, 0.14), transparent 50%),
-                linear-gradient(160deg, #1b1918 0%, #111214 55%, #171618 100%);
-        }
-    </style>
+    @include('layouts.partials.styles', ['withBackdrop' => true])
 </head>
-<body class="palatin-backdrop min-h-screen flex flex-col font-sans text-white antialiased selection:bg-[#cb8670]/30 selection:text-white">
+<body class="palatin-backdrop min-h-screen flex flex-col font-sans text-white antialiased selection:bg-palatin/30 selection:text-white">
     {{-- Top Navbar (The Palatin Style) --}}
-    <header class="w-full border-b border-[#cb8670]/45 bg-[#0c0c0d]/95">
+    <header class="w-full border-b border-palatin/45 bg-palatin-bg-dark/95">
         <div class="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 sm:px-8">
             {{-- Geometric Diamond Brand Logo --}}
             <a href="{{ route('home') }}" class="group inline-flex items-center gap-3 focus:outline-none">
-                <svg class="h-8 w-10 text-[#cb8670] transition group-hover:opacity-90" viewBox="0 0 44 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <svg class="h-8 w-10 text-palatin transition group-hover:opacity-90" viewBox="0 0 44 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                     <rect x="7" y="7" width="16" height="16" transform="rotate(45 15 15)" />
                     <rect x="17" y="7" width="16" height="16" transform="rotate(45 25 15)" />
                 </svg>
@@ -56,11 +31,11 @@
                     Beranda
                 </a>
                 <a href="{{ route('login') }}"
-                   class="px-4 py-2 font-medium transition {{ request()->routeIs('login') ? 'bg-[#cb8670] text-white' : 'text-neutral-300 hover:text-white' }}">
+                   class="px-4 py-2 font-medium transition {{ request()->routeIs('login') ? 'bg-palatin text-white' : 'text-neutral-300 hover:text-white' }}">
                     Masuk
                 </a>
                 <a href="{{ route('register') }}"
-                   class="px-4 py-2 font-medium transition {{ request()->routeIs('register') ? 'bg-[#cb8670] text-white' : 'text-neutral-300 hover:text-white' }}">
+                   class="px-4 py-2 font-medium transition {{ request()->routeIs('register') ? 'bg-palatin text-white' : 'text-neutral-300 hover:text-white' }}">
                     Daftar
                 </a>
             </nav>
@@ -69,9 +44,9 @@
 
     {{-- Centered Framed Card --}}
     <main class="flex flex-1 items-center justify-center px-4 py-12 sm:px-6">
-        <div class="w-full max-w-md border border-[#cb8670]/60 bg-[#0d0d0e]/80 p-8 sm:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.45)] backdrop-blur-sm">
+        <div class="w-full max-w-md border border-palatin/60 bg-palatin-bg-elevated/80 p-8 sm:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.45)] backdrop-blur-sm">
             {{-- Signature Centered Copper Hairline --}}
-            <div class="mx-auto mb-5 h-[2px] w-12 bg-[#cb8670]"></div>
+            <div class="mx-auto mb-5 h-[2px] w-12 bg-palatin"></div>
 
             {{-- Flash Messages --}}
             @if (session('success'))

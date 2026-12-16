@@ -70,6 +70,7 @@ class DashboardController extends Controller
                 $stats['monthly_revenue'] = (float) Payment::query()
                     ->where('status', Payment::STATUS_VERIFIED)
                     ->whereBetween('paid_at', [$monthStart, $monthEnd])
+                    ->whereHas('reservation', fn ($q) => $q->where('status', '!=', Reservation::STATUS_CANCELLED))
                     ->sum('amount');
 
                 $stats['pending_payments'] = Payment::query()
@@ -82,6 +83,7 @@ class DashboardController extends Controller
                     $revenue = (float) Payment::query()
                         ->where('status', Payment::STATUS_VERIFIED)
                         ->whereBetween('paid_at', [$period->copy()->startOfMonth(), $period->copy()->endOfMonth()])
+                        ->whereHas('reservation', fn ($q) => $q->where('status', '!=', Reservation::STATUS_CANCELLED))
                         ->sum('amount');
 
                     $monthlyRevenueChart[] = [

@@ -10,16 +10,16 @@
 
     <div class="mb-6 flex items-center justify-between">
         <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#b5705a]">Manajemen Hotel</p>
-            <h2 class="mt-1 text-2xl font-light text-[#141416]">Edit Tipe Kamar: {{ $roomType->name }}</h2>
+            <p class="text-xs font-semibold uppercase tracking-[0.18em] text-palatin-dark">Manajemen Hotel</p>
+            <h2 class="mt-1 text-2xl font-light text-palatin-text-dark">Edit Tipe Kamar: {{ $roomType->name }}</h2>
         </div>
         <a href="{{ route('admin.room-types.index') }}"
-           class="border border-neutral-300 bg-white px-4 py-2 text-sm text-neutral-700 transition hover:border-[#cb8670] hover:text-[#141416]">
+           class="border border-neutral-300 bg-white px-4 py-2 text-sm text-neutral-700 transition hover:border-palatin hover:text-palatin-text-dark">
             &larr; Kembali
         </a>
     </div>
 
-    <div class="max-w-3xl border border-neutral-200 border-t-2 border-t-[#cb8670] bg-white p-6 sm:p-8">
+    <div class="max-w-3xl border border-neutral-200 border-t-2 border-t-palatin bg-white p-6 sm:p-8">
         <form method="POST" action="{{ route('admin.room-types.update', $roomType) }}" enctype="multipart/form-data" class="space-y-6">
             @csrf
             @method('PUT')
@@ -36,7 +36,7 @@
                         value="{{ old('name', $roomType->name) }}"
                         required
                         maxlength="255"
-                        class="mt-2 block w-full border bg-[#faf8f5] px-3.5 py-2.5 text-sm text-[#141416] focus:bg-white focus:outline-none {{ $errors->has('name') ? 'border-rose-400' : 'border-neutral-300 focus:border-[#cb8670]' }}"
+                        class="mt-2 block w-full border bg-palatin-bg-light px-3.5 py-2.5 text-sm text-palatin-text-dark focus:bg-white focus:outline-none {{ $errors->has('name') ? 'border-rose-400' : 'border-neutral-300 focus:border-palatin' }}"
                     >
                     @error('name')
                         <p class="mt-1.5 text-xs text-rose-600">{{ $message }}</p>
@@ -55,7 +55,7 @@
                         min="0"
                         value="{{ old('base_price', (int) $roomType->base_price) }}"
                         required
-                        class="mt-2 block w-full border bg-[#faf8f5] px-3.5 py-2.5 text-sm text-[#141416] focus:bg-white focus:outline-none {{ $errors->has('base_price') ? 'border-rose-400' : 'border-neutral-300 focus:border-[#cb8670]' }}"
+                        class="mt-2 block w-full border bg-palatin-bg-light px-3.5 py-2.5 text-sm text-palatin-text-dark focus:bg-white focus:outline-none {{ $errors->has('base_price') ? 'border-rose-400' : 'border-neutral-300 focus:border-palatin' }}"
                     >
                     @error('base_price')
                         <p class="mt-1.5 text-xs text-rose-600">{{ $message }}</p>
@@ -74,7 +74,7 @@
                         max="20"
                         value="{{ old('capacity', $roomType->capacity) }}"
                         required
-                        class="mt-2 block w-full border bg-[#faf8f5] px-3.5 py-2.5 text-sm text-[#141416] focus:bg-white focus:outline-none {{ $errors->has('capacity') ? 'border-rose-400' : 'border-neutral-300 focus:border-[#cb8670]' }}"
+                        class="mt-2 block w-full border bg-palatin-bg-light px-3.5 py-2.5 text-sm text-palatin-text-dark focus:bg-white focus:outline-none {{ $errors->has('capacity') ? 'border-rose-400' : 'border-neutral-300 focus:border-palatin' }}"
                     >
                     @error('capacity')
                         <p class="mt-1.5 text-xs text-rose-600">{{ $message }}</p>
@@ -91,7 +91,7 @@
                     name="description"
                     rows="4"
                     required
-                    class="mt-2 block w-full border bg-[#faf8f5] px-3.5 py-2.5 text-sm text-[#141416] focus:bg-white focus:outline-none {{ $errors->has('description') ? 'border-rose-400' : 'border-neutral-300 focus:border-[#cb8670]' }}"
+                    class="mt-2 block w-full border bg-palatin-bg-light px-3.5 py-2.5 text-sm text-palatin-text-dark focus:bg-white focus:outline-none {{ $errors->has('description') ? 'border-rose-400' : 'border-neutral-300 focus:border-palatin' }}"
                 >{{ old('description', $roomType->description) }}</textarea>
                 @error('description')
                     <p class="mt-1.5 text-xs text-rose-600">{{ $message }}</p>
@@ -104,7 +104,7 @@
                 </label>
 
                 @if ($roomType->imageUrl())
-                    <div class="mt-2.5 flex items-center gap-4 border border-neutral-200 bg-[#faf8f5] p-3">
+                    <div class="mt-2.5 flex items-center gap-4 border border-neutral-200 bg-palatin-bg-light p-3">
                         <img src="{{ $roomType->imageUrl() }}" alt="{{ $roomType->name }}" class="h-16 w-24 object-cover border border-neutral-200">
                         <label class="inline-flex cursor-pointer items-center gap-2 text-xs text-rose-700">
                             <input type="checkbox" name="remove_image" value="1" class="h-4 w-4 accent-rose-600">
@@ -118,7 +118,7 @@
                     name="image"
                     type="file"
                     accept=".jpg,.jpeg,.png,.webp"
-                    class="mt-2 block w-full border border-neutral-300 bg-[#faf8f5] px-3 py-2 text-sm text-neutral-700 file:mr-4 file:border-0 file:bg-[#141416] file:px-4 file:py-1.5 file:text-xs file:font-medium file:text-white hover:file:bg-[#cb8670]"
+                    class="mt-2 block w-full border border-neutral-300 bg-palatin-bg-light px-3 py-2 text-sm text-neutral-700 file:mr-4 file:border-0 file:bg-palatin-bg-elevated file:px-4 file:py-1.5 file:text-xs file:font-medium file:text-white hover:file:bg-palatin-button-light"
                 >
                 @error('image')
                     <p class="mt-1.5 text-xs text-rose-600">{{ $message }}</p>
@@ -133,20 +133,20 @@
                 @if ($facilities->isNotEmpty())
                     <div class="mt-2.5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                         @foreach ($facilities as $facility)
-                            <label class="flex cursor-pointer items-center gap-2.5 border border-neutral-200 bg-[#faf8f5] px-3 py-2.5 text-sm text-[#141416] transition hover:border-[#cb8670]">
+                            <label class="flex cursor-pointer items-center gap-2.5 border border-neutral-200 bg-palatin-bg-light px-3 py-2.5 text-sm text-palatin-text-dark transition hover:border-palatin">
                                 <input
                                     type="checkbox"
                                     name="facilities[]"
                                     value="{{ $facility->id }}"
                                     @checked(in_array($facility->id, $selectedFacilities))
-                                    class="h-4 w-4 accent-[#cb8670]"
+                                    class="h-4 w-4 accent-palatin"
                                 >
                                 <span>{{ $facility->name }}</span>
                             </label>
                         @endforeach
                     </div>
                 @else
-                    <p class="mt-2 border border-dashed border-neutral-200 bg-[#faf8f5] p-3 text-xs text-neutral-500">
+                    <p class="mt-2 border border-dashed border-neutral-200 bg-palatin-bg-light p-3 text-xs text-neutral-500">
                         Belum ada data fasilitas.
                     </p>
                 @endif
@@ -159,17 +159,17 @@
                         name="is_active"
                         value="1"
                         @checked(old('is_active', $roomType->is_active))
-                        class="h-4 w-4 accent-[#cb8670]"
+                        class="h-4 w-4 accent-palatin"
                     >
-                    <span class="text-sm text-[#141416]">Aktifkan tipe kamar ini agar tampil di halaman publik</span>
+                    <span class="text-sm text-palatin-text-dark">Aktifkan tipe kamar ini agar tampil di halaman publik</span>
                 </label>
             </div>
 
             <div class="flex items-center gap-3 border-t border-neutral-100 pt-5">
-                <button type="submit" class="bg-[#cb8670] px-6 py-2.5 text-sm font-medium text-white transition hover:bg-[#b5705a]">
+                <button type="submit" class="bg-palatin-button-light px-6 py-2.5 text-sm font-medium text-white transition hover:bg-palatin-button-dark">
                     Simpan Perubahan
                 </button>
-                <a href="{{ route('admin.room-types.index') }}" class="border border-neutral-300 px-5 py-2.5 text-sm text-neutral-600 transition hover:text-[#141416]">
+                <a href="{{ route('admin.room-types.index') }}" class="border border-neutral-300 px-5 py-2.5 text-sm text-neutral-600 transition hover:text-palatin-text-dark">
                     Batal
                 </a>
             </div>

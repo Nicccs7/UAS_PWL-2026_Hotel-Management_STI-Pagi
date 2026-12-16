@@ -8,8 +8,10 @@ use App\Http\Controllers\Admin\ServiceController as AdminServiceController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\VoucherController as AdminVoucherController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Customer\BookingController as CustomerBookingController;
 use App\Http\Controllers\Customer\DashboardController as CustomerDashboardController;
 use App\Http\Controllers\Customer\ProfileController as CustomerProfileController;
+use App\Http\Controllers\Customer\RoomServiceController as CustomerRoomServiceController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\Receptionist\DashboardController as ReceptionistDashboardController;
@@ -36,12 +38,12 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')
     ->group(function (): void {
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
-        Route::resource('facilty', AdminFacilityController::class);
-        Route::resource('room-typ', AdminRoomTypeController::class);
-        Route::resource('room', AdminRoomController::class);
-        Route::resource('service', AdminServiceController::class);
-        Route::resource('voucher', AdminVoucherController::class);
-        Route::resource('user', AdminUserController::class);
+        Route::resource('facilities', AdminFacilityController::class)->except(['show']);
+        Route::resource('room-types', AdminRoomTypeController::class)->except(['show']);
+        Route::resource('rooms', AdminRoomController::class)->except(['show']);
+        Route::resource('services', AdminServiceController::class)->except(['show']);
+        Route::resource('vouchers', AdminVoucherController::class)->except(['show']);
+        Route::resource('users', AdminUserController::class)->except(['show']);
     });
 
 Route::middleware(['auth', 'role:receptionist'])->prefix('receptionist')->name('receptionist.')
@@ -74,4 +76,15 @@ Route::middleware(['auth', 'role:customer'])->prefix('customer')->name('customer
         Route::get('/dashboard', [CustomerDashboardController::class, 'index'])->name('dashboard');
         Route::get('/profile', [CustomerProfileController::class, 'edit'])->name('profile.edit');
         Route::put('/profile', [CustomerProfileController::class, 'update'])->name('profile.update');
+
+        Route::get('/bookings', [CustomerBookingController::class, 'index'])->name('bookings.index');
+        Route::get('/bookings/create', [CustomerBookingController::class, 'create'])->name('bookings.create');
+        Route::post('/bookings', [CustomerBookingController::class, 'store'])->name('bookings.store');
+        Route::get('/bookings/{reservation}', [CustomerBookingController::class, 'show'])->name('bookings.show');
+        Route::post('/bookings/{reservation}/payments', [CustomerBookingController::class, 'storePayment'])->name('bookings.payments.store');
+        Route::post('/bookings/{reservation}/cancel', [CustomerBookingController::class, 'cancel'])->name('bookings.cancel');
+
+        Route::get('/room-services', [CustomerRoomServiceController::class, 'index'])->name('room-services.index');
+        Route::post('/room-services', [CustomerRoomServiceController::class, 'store'])->name('room-services.store');
+        Route::post('/room-services/{serviceOrder}/cancel', [CustomerRoomServiceController::class, 'cancel'])->name('room-services.cancel');
     });

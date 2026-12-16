@@ -53,8 +53,10 @@ class PaymentController extends Controller
             return back()->with('error', 'Tagihan reservasi ini sudah lunas.');
         }
 
+        $minAmount = $remaining < 1000 ? 1 : 1000;
+
         $validated = $request->validate([
-            'amount' => ['required', 'numeric', 'min:1000', 'max:'.$remaining],
+            'amount' => ['required', 'numeric', "min:{$minAmount}", "max:{$remaining}"],
             'payment_type' => ['required', Rule::in([Payment::TYPE_DP, Payment::TYPE_FULL, Payment::TYPE_SETTLEMENT])],
             'payment_method' => ['required', Rule::in([Payment::METHOD_CASH, Payment::METHOD_QRIS, Payment::METHOD_BANK_TRANSFER])],
             'notes' => ['nullable', 'string', 'max:500'],
@@ -86,6 +88,10 @@ class PaymentController extends Controller
             return back()->with('error', 'Transaksi pembayaran ini sudah diproses sebelumnya.');
         }
 
+        if ($payment->reservation?->status === Reservation::STATUS_CANCELLED) {
+            return back()->with('error', 'Tidak dapat memverifikasi pembayaran untuk reservasi yang sudah dibatalkan.');
+        }
+
         DB::transaction(function () use ($request, $payment): void {
             $payment->status = Payment::STATUS_VERIFIED;
             $payment->verified_by = $request->user()->id;
@@ -102,6 +108,10 @@ class PaymentController extends Controller
     {
         if ($payment->status !== Payment::STATUS_PENDING) {
             return back()->with('error', 'Transaksi pembayaran ini sudah diproses sebelumnya.');
+        }
+
+        if ($payment->reservation?->status === Reservation::STATUS_CANCELLED) {
+            return back()->with('error', 'Tidak dapat memverifikasi pembayaran untuk reservasi yang sudah dibatalkan.');
         }
 
         $validated = $request->validate([

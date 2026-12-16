@@ -14,19 +14,19 @@
     @endphp
 
     <div class="mb-6">
-        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#b5705a]">Front Office</p>
-        <h2 class="mt-1 text-2xl font-light text-[#141416]">Kelola Pesanan Room Service</h2>
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-palatin-dark">Front Office</p>
+        <h2 class="mt-1 text-2xl font-light text-palatin-text-dark">Kelola Pesanan Room Service</h2>
     </div>
 
     {{-- Quick Create Order Form --}}
-    <section class="mb-6 border border-neutral-200 border-t-2 border-t-[#cb8670] bg-white p-5">
-        <h3 class="text-sm font-semibold uppercase tracking-wider text-[#141416]">Catat Pesanan Room Service Baru</h3>
+    <section class="mb-6 border border-neutral-200 border-t-2 border-t-palatin bg-white p-5">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-palatin-text-dark">Catat Pesanan Room Service Baru</h3>
 
         @if ($activeReservations->isNotEmpty() && $availableServices->isNotEmpty())
             <form method="POST" action="{{ route('receptionist.room-services.store') }}" class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-12">
                 @csrf
                 <div class="sm:col-span-3">
-                    <select name="reservation_id" required class="w-full border border-neutral-300 bg-[#faf8f5] px-3 py-2 text-sm focus:border-[#cb8670] focus:bg-white focus:outline-none">
+                    <select name="reservation_id" required class="w-full border border-neutral-300 bg-palatin-bg-light px-3 py-2 text-sm focus:border-palatin focus:bg-white focus:outline-none">
                         <option value="">-- Pilih Kamar Aktif --</option>
                         @foreach ($activeReservations as $res)
                             <option value="{{ $res->id }}">
@@ -36,7 +36,7 @@
                     </select>
                 </div>
                 <div class="sm:col-span-4">
-                    <select name="service_id" required class="w-full border border-neutral-300 bg-[#faf8f5] px-3 py-2 text-sm focus:border-[#cb8670] focus:bg-white focus:outline-none">
+                    <select name="service_id" required class="w-full border border-neutral-300 bg-palatin-bg-light px-3 py-2 text-sm focus:border-palatin focus:bg-white focus:outline-none">
                         <option value="">-- Pilih Layanan --</option>
                         @foreach ($availableServices as $svc)
                             <option value="{{ $svc->id }}">
@@ -47,14 +47,14 @@
                 </div>
                 <div class="sm:col-span-1">
                     <input type="number" name="quantity" value="1" min="1" max="50" required
-                           class="w-full border border-neutral-300 bg-[#faf8f5] px-2.5 py-2 text-center text-sm focus:border-[#cb8670] focus:bg-white focus:outline-none">
+                           class="w-full border border-neutral-300 bg-palatin-bg-light px-2.5 py-2 text-center text-sm focus:border-palatin focus:bg-white focus:outline-none">
                 </div>
                 <div class="sm:col-span-2">
                     <input type="text" name="notes" placeholder="Catatan..."
-                           class="w-full border border-neutral-300 bg-[#faf8f5] px-3 py-2 text-sm focus:border-[#cb8670] focus:bg-white focus:outline-none">
+                           class="w-full border border-neutral-300 bg-palatin-bg-light px-3 py-2 text-sm focus:border-palatin focus:bg-white focus:outline-none">
                 </div>
                 <div class="sm:col-span-2">
-                    <button type="submit" class="w-full bg-[#cb8670] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#b5705a]">
+                    <button type="submit" class="w-full bg-palatin-button-light px-4 py-2 text-sm font-medium text-white transition hover:bg-palatin-button-dark">
                         + Catat
                     </button>
                 </div>
@@ -78,11 +78,11 @@
                 name="search"
                 value="{{ request('search') }}"
                 placeholder="Cari nomor kamar, nama tamu, atau nama layanan..."
-                class="w-full border border-neutral-300 bg-[#faf8f5] px-3.5 py-2 text-sm text-[#141416] placeholder:text-neutral-400 focus:border-[#cb8670] focus:bg-white focus:outline-none"
+                class="w-full border border-neutral-300 bg-palatin-bg-light px-3.5 py-2 text-sm text-palatin-text-dark placeholder:text-neutral-400 focus:border-palatin focus:bg-white focus:outline-none"
             >
         </div>
         <div class="sm:col-span-3">
-            <select name="status" class="w-full border border-neutral-300 bg-[#faf8f5] px-3.5 py-2 text-sm text-[#141416] focus:border-[#cb8670] focus:bg-white focus:outline-none">
+            <select name="status" class="w-full border border-neutral-300 bg-palatin-bg-light px-3.5 py-2 text-sm text-palatin-text-dark focus:border-palatin focus:bg-white focus:outline-none">
                 <option value="">Semua Status</option>
                 @foreach ($statusMeta as $key => $meta)
                     <option value="{{ $key }}" @selected(request('status') === $key)>{{ $meta['label'] }}</option>
@@ -90,11 +90,11 @@
             </select>
         </div>
         <div class="flex items-center gap-2 sm:col-span-3">
-            <button type="submit" class="flex-1 bg-[#141416] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#cb8670]">
+            <button type="submit" class="flex-1 bg-palatin-bg-elevated px-4 py-2 text-sm font-medium text-white transition hover:bg-palatin-button-light">
                 Filter
             </button>
             @if (request()->hasAny(['search', 'status']))
-                <a href="{{ route('receptionist.room-services.index') }}" class="border border-neutral-300 px-3.5 py-2 text-sm text-neutral-600 transition hover:text-[#141416]">
+                <a href="{{ route('receptionist.room-services.index') }}" class="border border-neutral-300 px-3.5 py-2 text-sm text-neutral-600 transition hover:text-palatin-text-dark">
                     Reset
                 </a>
             @endif
@@ -106,7 +106,7 @@
         @if ($orders->isNotEmpty())
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-neutral-200 text-left text-sm">
-                    <thead class="bg-[#faf8f5] text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
+                    <thead class="bg-palatin-bg-light text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
                         <tr>
                             <th class="px-6 py-3.5">Kamar / Tamu</th>
                             <th class="px-6 py-3.5">Layanan</th>
@@ -120,20 +120,20 @@
                             @php
                                 $meta = $statusMeta[$order->status] ?? ['label' => ucfirst($order->status), 'class' => 'border-neutral-300 bg-neutral-100 text-neutral-700'];
                             @endphp
-                            <tr class="hover:bg-[#faf8f5]/70">
+                            <tr class="hover:bg-palatin-bg-light/70">
                                 <td class="px-6 py-4">
-                                    <p class="font-semibold text-[#141416]">
+                                    <p class="font-semibold text-palatin-text-dark">
                                         Kamar {{ $order->reservation?->room?->room_number ?? '-' }}
                                     </p>
                                     @if ($order->reservation)
                                         <a href="{{ route('receptionist.reservations.show', $order->reservation) }}"
-                                           class="text-xs text-[#b5705a] hover:underline">
+                                           class="text-xs text-palatin-dark hover:underline">
                                             {{ $order->reservation->customer_name }} ({{ $order->reservation->booking_code }})
                                         </a>
                                     @endif
                                 </td>
                                 <td class="px-6 py-4">
-                                    <p class="font-medium text-[#141416]">
+                                    <p class="font-medium text-palatin-text-dark">
                                         {{ $order->service?->name ?? '-' }} &times; {{ $order->quantity }}
                                     </p>
                                     @if ($order->notes)
@@ -141,7 +141,7 @@
                                     @endif
                                     <p class="text-[11px] text-neutral-400">{{ $order->created_at?->format('d M Y, H:i') }}</p>
                                 </td>
-                                <td class="whitespace-nowrap px-6 py-4 font-medium text-[#141416]">
+                                <td class="whitespace-nowrap px-6 py-4 font-medium text-palatin-text-dark">
                                     Rp {{ number_format($order->subtotal, 0, ',', '.') }}
                                 </td>
                                 <td class="whitespace-nowrap px-6 py-4">
@@ -157,12 +157,12 @@
                                           class="inline-flex items-center gap-2">
                                         @csrf
                                         @method('PATCH')
-                                        <select name="status" class="border border-neutral-300 bg-[#faf8f5] px-2.5 py-1.5 text-xs focus:border-[#cb8670] focus:outline-none">
+                                        <select name="status" class="border border-neutral-300 bg-palatin-bg-light px-2.5 py-1.5 text-xs focus:border-palatin focus:outline-none">
                                             @foreach ($statusMeta as $key => $opt)
                                                 <option value="{{ $key }}" @selected($order->status === $key)>{{ $opt['label'] }}</option>
                                             @endforeach
                                         </select>
-                                        <button type="submit" class="bg-[#141416] px-3 py-1.5 text-xs font-medium text-white transition hover:bg-[#cb8670]">
+                                        <button type="submit" class="bg-palatin-bg-elevated px-3 py-1.5 text-xs font-medium text-white transition hover:bg-palatin-button-light">
                                             Simpan
                                         </button>
                                     </form>
