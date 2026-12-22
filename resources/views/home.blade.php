@@ -85,19 +85,19 @@
             alt="{{ config('app.name', 'Flips Hotel') }} Pool Deck"
             class="absolute inset-0 h-full w-full object-cover object-center"
         >
-        <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/45 to-black/65"></div>
 
         {{-- Centered Translucent Framed Hero Box --}}
         <div id="hero-box" class="relative z-10 mx-4 my-16 w-full max-w-3xl origin-center will-change-transform border border-palatin/70 bg-palatin-bg-elevated/70 px-7 py-12 text-center text-white backdrop-blur-[2px] sm:px-14 sm:py-16">
             <div class="mx-auto mb-6 h-[2px] w-14 bg-palatin"></div>
 
-            <h1 class="text-4xl font-light tracking-wide text-white sm:text-5xl lg:text-6xl">
-                Tempat Terbaik untuk Dikenang
-            </h1>
+        {{-- Konten kiri atas --}}
+        <div class="relative z-10 mx-auto w-full max-w-6xl px-5 pt-20 sm:px-8 sm:pt-32 lg:pt-40">
+            <div id="hero-box" class="max-w-[22rem] origin-top-left text-left text-white will-change-transform min-[420px]:max-w-md sm:max-w-lg">
+                <div class="mb-3 h-[2px] w-10 bg-palatin sm:mb-4 sm:w-12"></div>
 
-            <p class="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-neutral-200 sm:text-base">
-                Nikmati kenyamanan menginap bernuansa modern dan hangat di {{ config('app.name', 'Flips Hotel') }}. Dirancang untuk perjalanan bisnis maupun liburan santai Anda.
-            </p>
+                <h1 class="text-balance text-[22px] font-light leading-snug tracking-wide text-white min-[420px]:text-2xl sm:text-3xl lg:text-4xl">
+                    Tempat Terbaik untuk Dikenang
+                </h1>
 
             <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
                 <a href="#kamar"
@@ -109,13 +109,20 @@
                        class="inline-block border border-white/40 bg-black/25 px-7 py-3.5 text-sm font-medium tracking-wide text-white transition hover:border-palatin hover:bg-palatin-button-light">
                         Daftar &amp; Pesan
                     </a>
-                @endguest
+                    @guest
+                        <a href="{{ route('register') }}"
+                        class="inline-block border border-white/40 bg-black/25 px-6 py-3 text-center text-xs font-medium tracking-wide text-white transition hover:border-palatin hover:bg-palatin-button-light sm:text-sm">
+                            Daftar &amp; Pesan
+                        </a>
+                    @endguest
+                </div>
             </div>
         </div>
     </section>
 
     {{-- Floating Horizontal Booking Check Bar --}}
-    <section id="cek-kamar" class="relative z-20 mx-auto -mt-12 max-w-5xl px-5 sm:px-8">
+    <section id="cek-kamar"
+            class="sticky top-[80px] z-30 w-full border-b border-palatin-dark/30 bg-palatin-bg-light text-palatin-text-dark shadow-sm">
         <form id="availability-bar"
               class="grid grid-cols-1 gap-4 border border-palatin/55 bg-palatin-bg-dark p-5 text-white shadow-[0_20px_50px_rgba(0,0,0,0.3)] sm:grid-cols-2 lg:grid-cols-4 lg:items-end sm:p-6">
             <div>
@@ -159,11 +166,13 @@
                 </select>
             </div>
 
+            {{-- Tombol --}}
             <button
                 type="submit"
                 class="h-[42px] w-full bg-palatin-button-light px-6 text-sm font-medium tracking-wide text-white transition hover:bg-palatin-button-dark"
             >
-                Cek Ketersediaan
+                <span class="lg:hidden">Cek</span>
+                <span class="hidden lg:inline">Cek Ketersediaan</span>
             </button>
         </form>
         <p id="availability-summary" class="hidden border-x border-b border-palatin/35 bg-palatin-bg-elevated px-6 py-2.5 text-xs text-neutral-300"></p>
