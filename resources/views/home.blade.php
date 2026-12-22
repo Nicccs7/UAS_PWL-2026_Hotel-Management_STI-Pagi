@@ -75,94 +75,118 @@
 
 <div id="hero-scroll-wrapper" class="relative overflow-x-clip">
     {{-- Full-Screen Hero Section (The Palatin Signature) --}}
-    <section class="sticky top-0 z-0 flex h-dvh min-h-[540px] w-full items-center justify-center overflow-hidden bg-palatin-bg-elevated">
+    <section class="sticky top-0 z-0 flex h-dvh min-h-[480px] w-full items-start overflow-hidden bg-palatin-bg-elevated">
         <img
             src="{{ asset('images/home/hero-resort.jpg') }}"
             alt="{{ config('app.name', 'Flips Hotel') }} Pool Deck"
             class="absolute inset-0 h-full w-full object-cover object-center"
         >
-        <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/45 to-black/65"></div>
 
-        {{-- Centered Translucent Framed Hero Box --}}
-        <div id="hero-box" class="relative z-10 mx-4 my-16 w-full max-w-3xl origin-center will-change-transform border border-palatin/70 bg-palatin-bg-elevated/70 px-7 py-12 text-center text-white backdrop-blur-[2px] sm:px-14 sm:py-16">
-            <div class="mx-auto mb-6 h-[2px] w-14 bg-palatin"></div>
+        {{-- Overlay hitam menyeluruh --}}
+        <div class="absolute inset-0 bg-black/60"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/40"></div>
 
-            <h1 class="text-4xl font-light tracking-wide text-white sm:text-5xl lg:text-6xl">
-                Tempat Terbaik untuk Dikenang
-            </h1>
+        {{-- Konten kiri atas --}}
+        <div class="relative z-10 mx-auto w-full max-w-6xl px-5 pt-20 sm:px-8 sm:pt-32 lg:pt-40">
+            <div id="hero-box" class="max-w-[22rem] origin-top-left text-left text-white will-change-transform min-[420px]:max-w-md sm:max-w-lg">
+                <div class="mb-3 h-[2px] w-10 bg-palatin sm:mb-4 sm:w-12"></div>
 
-            <p class="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-neutral-200 sm:text-base">
-                Nikmati kenyamanan menginap bernuansa modern dan hangat di {{ config('app.name', 'Flips Hotel') }}. Dirancang untuk perjalanan bisnis maupun liburan santai Anda.
-            </p>
+                <h1 class="text-balance text-[22px] font-light leading-snug tracking-wide text-white min-[420px]:text-2xl sm:text-3xl lg:text-4xl">
+                    Tempat Terbaik untuk Dikenang
+                </h1>
 
-            <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <a href="#kamar"
-                   class="inline-block bg-palatin-button-light px-8 py-3.5 text-sm font-medium tracking-wide text-white transition hover:bg-palatin-button-dark">
-                    Jelajahi Kamar
-                </a>
-                @guest
-                    <a href="{{ route('register') }}"
-                       class="inline-block border border-white/40 bg-black/25 px-7 py-3.5 text-sm font-medium tracking-wide text-white transition hover:border-palatin hover:bg-palatin-button-light">
-                        Daftar &amp; Pesan
+                <p class="mt-3 text-xs leading-relaxed text-neutral-200 sm:text-sm">
+                    Nikmati kenyamanan menginap bernuansa modern dan hangat di {{ config('app.name', 'Flips Hotel') }}. Dirancang untuk perjalanan bisnis maupun liburan santai Anda.
+                </p>
+
+                <div class="mt-5 flex flex-col gap-2.5 min-[420px]:flex-row min-[420px]:flex-wrap min-[420px]:items-center sm:mt-6 sm:gap-3">
+                    <a href="#kamar"
+                    class="inline-block bg-palatin-button-light px-6 py-3 text-center text-xs font-medium tracking-wide text-white transition hover:bg-palatin-button-dark sm:text-sm">
+                        Jelajahi Kamar
                     </a>
-                @endguest
+                    @guest
+                        <a href="{{ route('register') }}"
+                        class="inline-block border border-white/40 bg-black/25 px-6 py-3 text-center text-xs font-medium tracking-wide text-white transition hover:border-palatin hover:bg-palatin-button-light sm:text-sm">
+                            Daftar &amp; Pesan
+                        </a>
+                    @endguest
+                </div>
             </div>
         </div>
     </section>
 
     {{-- Floating Horizontal Booking Check Bar --}}
-    <section id="cek-kamar" class="relative z-20 mx-auto -mt-12 max-w-5xl px-5 sm:px-8">
+    <section id="cek-kamar"
+            class="sticky top-[80px] z-30 w-full border-b border-palatin-dark/30 bg-palatin-bg-light text-palatin-text-dark shadow-sm">
         <form id="availability-bar"
-              class="grid grid-cols-1 gap-4 border border-palatin/55 bg-palatin-bg-dark p-5 text-white shadow-[0_20px_50px_rgba(0,0,0,0.3)] sm:grid-cols-2 lg:grid-cols-4 lg:items-end sm:p-6">
-            <div>
-                <label for="check_in" class="block text-[11px] font-semibold uppercase tracking-[0.18em] text-palatin-text-dark">
-                    Check-In
-                </label>
-                <input
-                    id="check_in"
-                    type="date"
-                    min="{{ $today }}"
-                    value="{{ $today }}"
-                    class="mt-2 block w-full border border-white/15 bg-white/[0.05] px-3.5 py-2.5 text-sm text-white [color-scheme:dark] focus:border-palatin focus:outline-none"
-                >
+            class="mx-auto grid max-w-6xl grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 px-4 py-2 sm:px-8 lg:grid-cols-[1.3fr_1fr_auto] lg:gap-0 lg:py-4">
+
+            {{-- Tanggal --}}
+            <div class="min-w-0 lg:pr-8">
+                <div class="hidden items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-palatin-dark lg:flex">
+                    <svg class="h-4 w-4 text-palatin-dark" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <rect x="3" y="5" width="18" height="16" rx="2"/>
+                        <path d="M3 10h18M8 3v4M16 3v4"/>
+                    </svg>
+                    <label for="check_in">Tanggal</label>
+                </div>
+                <label for="check_in" class="sr-only lg:hidden">Check-In</label>
+
+                <div class="flex items-center gap-1.5 lg:mt-2 lg:gap-3">
+                    <input
+                        id="check_in"
+                        type="date"
+                        min="{{ $today }}"
+                        value="{{ $today }}"
+                        class="w-full min-w-0 border-0 bg-transparent p-0 text-xs font-medium text-palatin-text-dark [color-scheme:light] focus:outline-none focus:ring-0 sm:text-sm lg:text-base"
+                    >
+                    <span class="text-palatin-dark">→</span>
+                    <label for="check_out" class="sr-only">Check-Out</label>
+                    <input
+                        id="check_out"
+                        type="date"
+                        min="{{ $tomorrow }}"
+                        value="{{ $tomorrow }}"
+                        class="w-full min-w-0 border-0 bg-transparent p-0 text-xs font-medium text-palatin-text-dark [color-scheme:light] focus:outline-none focus:ring-0 sm:text-sm lg:text-base"
+                    >
+                </div>
             </div>
 
-            <div>
-                <label for="check_out" class="block text-[11px] font-semibold uppercase tracking-[0.18em] text-palatin-text-dark">
-                    Check-Out
+            {{-- Kamar & Tamu --}}
+            <div class="col-start-1 row-start-2 lg:col-start-auto lg:row-start-auto lg:border-l lg:border-dotted lg:border-palatin-dark/60 lg:px-8">
+                <label for="guests"
+                    class="hidden text-[11px] font-semibold uppercase tracking-[0.18em] text-palatin-dark lg:block">
+                    Kamar &amp; Tamu
                 </label>
-                <input
-                    id="check_out"
-                    type="date"
-                    min="{{ $tomorrow }}"
-                    value="{{ $tomorrow }}"
-                    class="mt-2 block w-full border border-white/15 bg-white/[0.05] px-3.5 py-2.5 text-sm text-white [color-scheme:dark] focus:border-palatin focus:outline-none"
-                >
+                <div class="relative lg:mt-2">
+                    <select
+                        id="guests"
+                        class="block w-full appearance-none border-0 bg-transparent p-0 pr-6 text-xs font-medium text-palatin-text-dark focus:outline-none focus:ring-0 sm:text-sm lg:text-base"
+                    >
+                        <option value="1">1 Kamar, 1 Dewasa</option>
+                        <option value="2" selected>1 Kamar, 2 Dewasa</option>
+                        <option value="3">1 Kamar, 3 Dewasa</option>
+                        <option value="4">1 Kamar, 4 Dewasa</option>
+                    </select>
+                    <svg class="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 text-palatin-text-dark"
+                        fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M6 9l6 6 6-6"/>
+                    </svg>
+                </div>
             </div>
 
-            <div>
-                <label for="guests" class="block text-[11px] font-semibold uppercase tracking-[0.18em] text-palatin-text-dark">
-                    Jumlah Tamu
-                </label>
-                <select
-                    id="guests"
-                    class="mt-2 block w-full border border-white/15 bg-palatin-bg-dark px-3.5 py-2.5 text-sm text-white [color-scheme:dark] focus:border-palatin focus:outline-none"
-                >
-                    <option value="1">1 Tamu</option>
-                    <option value="2" selected>2 Tamu</option>
-                    <option value="3">3 Tamu</option>
-                    <option value="4">4 Tamu</option>
-                </select>
-            </div>
-
+            {{-- Tombol --}}
             <button
                 type="submit"
-                class="h-[42px] w-full bg-palatin-button-light px-6 text-sm font-medium tracking-wide text-white transition hover:bg-palatin-button-dark"
+                class="col-start-2 row-span-2 row-start-1 rounded-full bg-palatin-button-light px-4 py-2 text-xs font-bold text-white transition hover:bg-palatin-button-dark sm:text-sm lg:col-start-auto lg:row-span-1 lg:row-start-auto lg:px-8 lg:py-3 lg:text-base"
             >
-                Cek Ketersediaan
+                <span class="lg:hidden">Cek</span>
+                <span class="hidden lg:inline">Cek Ketersediaan</span>
             </button>
         </form>
-        <p id="availability-summary" class="hidden border-x border-b border-palatin/35 bg-palatin-bg-elevated px-6 py-2.5 text-xs text-neutral-300"></p>
+
+        <p id="availability-summary"
+        class="hidden border-t border-palatin/35 bg-palatin-bg-elevated px-6 py-2.5 text-xs text-neutral-300"></p>
     </section>
 
     {{-- About Section --}}
